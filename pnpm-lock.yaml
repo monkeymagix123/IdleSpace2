@@ -6,6 +6,7 @@ settings:
 
 overrides:
   '@types/lodash': 4.14.191
+  webpack@4.44.2: 4.47.0
 
 importers:
 
@@ -44,6 +45,9 @@ importers:
       '@ant-design/aliyun-theme':
         specifier: 0.0.4
         version: 0.0.4
+      '@ant-design/icons-angular':
+        specifier: ^11.0.1
+        version: 11.0.1(@angular/common@11.2.14(@angular/core@11.2.14(rxjs@6.6.7)(zone.js@0.10.3))(rxjs@6.6.7))(@angular/core@11.2.14(rxjs@6.6.7)(zone.js@0.10.3))(@angular/platform-browser@11.2.14(@angular/animations@11.2.14(@angular/core@11.2.14(rxjs@6.6.7)(zone.js@0.10.3)))(@angular/common@11.2.14(@angular/core@11.2.14(rxjs@6.6.7)(zone.js@0.10.3))(rxjs@6.6.7))(@angular/core@11.2.14(rxjs@6.6.7)(zone.js@0.10.3)))(rxjs@6.6.7)
       '@types/date-fns':
         specifier: ^2.6.3
         version: 2.6.3
@@ -86,6 +90,9 @@ importers:
       postinstall:
         specifier: ^0.5.1
         version: 0.5.1
+      resize-observer-polyfill:
+        specifier: ^1.5.1
+        version: 1.5.1
       rxjs:
         specifier: ~6.6.7
         version: 6.6.7
@@ -282,7 +289,7 @@ packages:
     resolution: {integrity: sha512-IhN/eeaA2bA1daLTU7YDztxvaS9Hj2J2t889fBYn5xNnM3Z2QqwyncOoj0F0Cumx6tuFtwRSvaKm7+xbbCoJQA==}
     engines: {node: '>= 10.13.0', npm: ^6.11.0 || ^7.5.6, yarn: '>= 1.13.0'}
     peerDependencies:
-      webpack: ^4.6.0
+      webpack: 4.47.0
       webpack-dev-server: ^3.1.4
 
   '@angular-devkit/core@11.2.19':
@@ -1016,7 +1023,7 @@ packages:
     peerDependencies:
       '@angular/compiler-cli': ^11.0.0 || ^11.2.0-next
       typescript: ~4.0.0 || ~4.1.0
-      webpack: ^4.0.0
+      webpack: 4.47.0
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -1615,7 +1622,7 @@ packages:
     engines: {node: '>= 8.9'}
     peerDependencies:
       '@babel/core': ^7.0.0
-      webpack: '>=2'
+      webpack: 4.47.0
 
   bail@1.0.5:
     resolution: {integrity: sha512-xFbRxM1tahm08yHBP16MMjVUAvDaBMD38zsM9EMAUN61omwLmKlOpB/Zku5QkjZ8TZ4vn53pj+t518cH0S03RQ==}
@@ -1892,7 +1899,7 @@ packages:
     resolution: {integrity: sha512-g38K9Cm5WRwlaH6g03B9OEz/0qRizI+2I7n+Gz+L5DxXJAPAiWQvwlYNm1V1jkdpUv95bOe/ASm2vfi/G560jQ==}
     engines: {node: '>=6.0.0'}
     peerDependencies:
-      webpack: '>=4.0.1'
+      webpack: 4.47.0
 
   class-utils@0.3.6:
     resolution: {integrity: sha512-qOhPa/Fj7s6TY8H8esGu5QNpMMQxz79h+urzrNYN6mn+9BnxlDGf5QZ+XeCDsxSjPqsSR56XOZOJmpeurnLMeg==}
@@ -2090,7 +2097,7 @@ packages:
     resolution: {integrity: sha512-MgJ1uouLIbDg4ST1GzqrGQyKoXY5iPqi6fghFqarijam7FQcBa/r6Rg0VkoIuzx75Xq8iAMghyOueMkWUQ5OaA==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.37.0 || ^5.0.0
+      webpack: 4.47.0
 
   core-js-compat@3.51.0:
     resolution: {integrity: sha512-52r6fkXgxv4GLMjmFcMWRx7X9bw071xTTdrDcdyPGRqU2oE+9pCG0bAOMifSBdLw0JRBZKEF0q3B55qPlLuE8g==}
@@ -2159,7 +2166,7 @@ packages:
     resolution: {integrity: sha512-cXc2ti9V234cq7rJzFKhirb2L2iPy8ZjALeVJAozXYz9te3r4eqLSixNAbMDJSgJEQywqXzs8gonxaboeKqwiw==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.27.0 || ^5.0.0
+      webpack: 4.47.0
 
   css-parse@2.0.0:
     resolution: {integrity: sha512-UNIFik2RgSbiTwIW1IsFwXWn6vs+bYdq83LKTSOsx7NJR7WII9dxewkHLltfTLVppoUApHV0118a4RZRI9FLwA==}
@@ -2855,7 +2862,7 @@ packages:
     resolution: {integrity: sha512-qo3glqyTa61Ytg4u73GultjHGjdRyig3tG6lPtyX/jOEJvHif9uB0/OCI2Kif6ctF3caQTW2G5gym21oAsI4pw==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   file-uri-to-path@1.0.0:
     resolution: {integrity: sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==}
@@ -3909,7 +3916,7 @@ packages:
     engines: {node: '>= 10.13.0'}
     peerDependencies:
       less: ^3.5.0 || ^4.0.0
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   less-plugin-clean-css@1.6.0:
     resolution: {integrity: sha512-jwXX6WlXT57OVCXa5oBJBaJq1b4s1BOKeEEoAL2UTeEitogQWfTcBbLT/vow9pl0N0MXV8Mb4KyhTGG0YbEKyQ==}
@@ -4166,7 +4173,7 @@ packages:
     resolution: {integrity: sha512-tvmzcwqJJXau4OQE5vT72pRT18o2zF+tQJp8CWchqvfQnTlflkzS+dANYcRdyPRWUWRkfmeNTKltx0NZI/b5dQ==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.4.0 || ^5.0.0
+      webpack: 4.47.0
 
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
@@ -4793,7 +4800,7 @@ packages:
     engines: {node: '>= 10.13.0'}
     peerDependencies:
       postcss: ^7.0.0 || ^8.0.1
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   postcss-media-query-parser@0.2.3:
     resolution: {integrity: sha512-3sOlxmbKcSHMjlUXQZKQ06jOswE7oVkXPxmZdoB1r5l0q6gTFTQSHxNxOrCccElbW7dxNytifNEo8qidX2Vsig==}
@@ -5162,7 +5169,7 @@ packages:
     resolution: {integrity: sha512-ZnScIV3ag9A4wPX/ZayxL/jZH+euYb6FcUinPcgiQW0+UBtEv0O6Q3lGd3cqJ+GHH+rksEv3Pj99oxJ3u3VIKA==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
@@ -5454,7 +5461,7 @@ packages:
       fibers: '>= 3.1.0'
       node-sass: ^4.0.0 || ^5.0.0
       sass: ^1.3.0
-      webpack: ^4.36.0 || ^5.0.0
+      webpack: 4.47.0
     peerDependenciesMeta:
       fibers:
         optional: true
@@ -5679,7 +5686,7 @@ packages:
     resolution: {integrity: sha512-6YHeF+XzDOrT/ycFJNI53cgEsp/tHTMl37hi7uVyqFAlTXW109JazaQCkbc+jjoL2637qkH1amLi+JzrIpt5lA==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   source-map-resolve@0.5.3:
     resolution: {integrity: sha512-Htz+RnsXWk5+P2slx5Jh3Q66vhQj1Cllm0zvnaY98+NFx+Dv2CF/f5O/t8x+KaNdrdIAsruNzoh/KpialbqAnw==}
@@ -5741,7 +5748,7 @@ packages:
     resolution: {integrity: sha512-AtVzD0bnIy2/B0fWqJpJgmhcrfWFhBlduzSo0uwplr/QvB33ZNZj2NEth3NONgdnZJqicK0W0mSxnLSbsVCDbw==}
     engines: {node: '>=6.0.0'}
     peerDependencies:
-      webpack: ^1 || ^2 || ^3 || ^4 || ^5
+      webpack: 4.47.0
 
   split-string@3.1.0:
     resolution: {integrity: sha512-NzNVhJDYpwceVVii8/Hu6DKfD2G+NrQHlS/V/qgv763EYudVwEcMQNxd2lh+0VrUByXN/oJkl5grOhYWvQUYiw==}
@@ -5882,7 +5889,7 @@ packages:
     resolution: {integrity: sha512-Z0gYUJmzZ6ZdRUqpg1r8GsaFKypE+3xAzuFeMuoHgjc9KZv3wMyCRjQIWEbhoFSq7+7yoHXySDJyyWQaPajeiQ==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   style-search@0.1.0:
     resolution: {integrity: sha512-Dj1Okke1C3uKKwQcetra4jSuk0DqbzbYtXipzFlFMZtowbF1x7BKJwB9AayVMyFARvU8EDrZdcax4At/452cAg==}
@@ -5943,7 +5950,7 @@ packages:
     engines: {node: '>= 10.13.0'}
     peerDependencies:
       stylus: '>=0.52.4'
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   stylus@0.54.8:
     resolution: {integrity: sha512-vr54Or4BZ7pJafo2mpf0ZcwA74rpuYCZbxrHBsH8kbcXOwSfvBFwsRfpGO5OD5fhG5HDCFW737PKaawI7OqEAg==}
@@ -6010,13 +6017,13 @@ packages:
     resolution: {integrity: sha512-2lBVf/VMVIddjSn3GqbT90GvIJ/eYXJkt8cTzU7NbjKqK8fwv18Ftr4PlbF46b/e88743iZFL5Dtr/rC4hjIeA==}
     engines: {node: '>= 6.9.0'}
     peerDependencies:
-      webpack: ^4.0.0
+      webpack: 4.47.0
 
   terser-webpack-plugin@4.2.3:
     resolution: {integrity: sha512-jTgXh40RnvOrLQNgIkwEKnQ8rmHjHK4u+6UBEi+W+FPmvb+uo+chJXntKe7/3lW5mNysgSWD60KyesnhW8D6MQ==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
 
   terser@4.8.2:
     resolution: {integrity: sha512-NkZpvrU8jdSI9KDqpiVyXT+pa2/SLDKnQ1/G2/2ukjT1sFfNvOAc8Nm0ftQUrvBs0miGLVIA9lW00f9Ld5IDFA==}
@@ -6423,14 +6430,14 @@ packages:
     resolution: {integrity: sha512-1xC42LxbYoqLNAhV6YzTYacicgMZQTqRd27Sim9wn5hJrX3I5nxYy1SxSd4+gjUFsz1dQFj+yEe6zEVmSkeJjw==}
     engines: {node: '>= 6'}
     peerDependencies:
-      webpack: ^4.0.0
+      webpack: 4.47.0
 
   webpack-dev-server@3.11.3:
     resolution: {integrity: sha512-3x31rjbEQWKMNzacUZRE6wXvUFuGpH7vr0lIEbYpMAG9BOxi0928QU1BBswOAP3kg3H1O4hiS+sq4YyAn6ANnA==}
     engines: {node: '>= 6.11.5'}
     hasBin: true
     peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
+      webpack: 4.47.0
       webpack-cli: '*'
     peerDependenciesMeta:
       webpack-cli:
@@ -6456,13 +6463,13 @@ packages:
     engines: {node: '>=4'}
     peerDependencies:
       html-webpack-plugin: '>= 2.21.0 < 5'
-      webpack: '>= 1.12.11 < 6'
+      webpack: 4.47.0
     peerDependenciesMeta:
       html-webpack-plugin:
         optional: true
 
-  webpack@4.44.2:
-    resolution: {integrity: sha512-6KJVGlCxYdISyurpQ0IPTklv+DULv05rs2hseIXer6D7KrUicRDLFb4IUM1S6LUAKypPM/nSiVSuv8jHu1m3/Q==}
+  webpack@4.47.0:
+    resolution: {integrity: sha512-td7fYwgLSrky3fI1EuU5cneU4+pbH6GgOfuKNS1tNPcfdGinGELAqsb/BP4nnvZyKSG2i/xFGU7+n2PvZA8HJQ==}
     engines: {node: '>=6.11.5'}
     hasBin: true
     peerDependencies:
@@ -6533,7 +6540,7 @@ packages:
   worker-plugin@5.0.0:
     resolution: {integrity: sha512-AXMUstURCxDD6yGam2r4E34aJg6kW85IiaeX72hi+I1cxyaMUtrvVY6sbfpGKAj5e7f68Acl62BjQF5aOOx2IQ==}
     peerDependencies:
-      webpack: '>= 4'
+      webpack: 4.47.0
 
   wrap-ansi@5.1.0:
     resolution: {integrity: sha512-QC1/iN/2/RPVJ5jYK8BGttj5z83LmSKmvbvrXPNCLZSEb32KKVDJDl/MOt2N01qU2H/FkzEa9PKto1BqDjtd7Q==}
@@ -6660,7 +6667,7 @@ snapshots:
     dependencies:
       '@angular-devkit/architect': 0.1102.19
       '@angular-devkit/build-optimizer': 0.1102.19
-      '@angular-devkit/build-webpack': 0.1102.19(webpack-dev-server@3.11.3(webpack@4.44.2(supports-color@6.1.0)))(webpack@4.44.2(supports-color@6.1.0))
+      '@angular-devkit/build-webpack': 0.1102.19(webpack-dev-server@3.11.3(webpack@4.47.0(supports-color@6.1.0)))(webpack@4.47.0(supports-color@6.1.0))
       '@angular-devkit/core': 11.2.19
       '@angular/compiler-cli': 11.2.14(@angular/compiler@11.2.14)(supports-color@6.1.0)(typescript@4.1.6)
       '@babel/core': 7.12.10(supports-color@6.1.0)
@@ -6672,20 +6679,20 @@ snapshots:
       '@babel/template': 7.12.7
       '@discoveryjs/json-ext': 0.5.2
       '@jsdevtools/coverage-istanbul-loader': 3.0.5(supports-color@6.1.0)
-      '@ngtools/webpack': 11.2.19(@angular/compiler-cli@11.2.14(@angular/compiler@11.2.14)(supports-color@6.1.0)(typescript@4.1.6))(typescript@4.1.6)(webpack@4.44.2(supports-color@6.1.0))
+      '@ngtools/webpack': 11.2.19(@angular/compiler-cli@11.2.14(@angular/compiler@11.2.14)(supports-color@6.1.0)(typescript@4.1.6))(typescript@4.1.6)(webpack@4.47.0(supports-color@6.1.0))
       ansi-colors: 4.1.1
       autoprefixer: 10.2.4(postcss@8.2.15)
-      babel-loader: 8.2.2(@babel/core@7.12.10(supports-color@6.1.0))(webpack@4.44.2(supports-color@6.1.0))
+      babel-loader: 8.2.2(@babel/core@7.12.10(supports-color@6.1.0))(webpack@4.47.0(supports-color@6.1.0))
       browserslist: 4.29.6
       cacache: 15.0.5(bluebird@3.7.2)
       caniuse-lite: 1.0.30001832
-      circular-dependency-plugin: 5.2.2(webpack@4.44.2(supports-color@6.1.0))
-      copy-webpack-plugin: 6.3.2(bluebird@3.7.2)(webpack@4.44.2(supports-color@6.1.0))
+      circular-dependency-plugin: 5.2.2(webpack@4.47.0(supports-color@6.1.0))
+      copy-webpack-plugin: 6.3.2(bluebird@3.7.2)(webpack@4.47.0(supports-color@6.1.0))
       core-js: 3.8.3
       critters: 0.0.12
-      css-loader: 5.0.1(webpack@4.44.2(supports-color@6.1.0))
+      css-loader: 5.0.1(webpack@4.47.0(supports-color@6.1.0))
       cssnano: 5.0.2(postcss@8.2.15)
-      file-loader: 6.2.0(webpack@4.44.2(supports-color@6.1.0))
+      file-loader: 6.2.0(webpack@4.47.0(supports-color@6.1.0))
       find-cache-dir: 3.3.1
       glob: 7.1.6
       https-proxy-agent: 5.0.0(supports-color@6.1.0)
@@ -6693,10 +6700,10 @@ snapshots:
       jest-worker: 26.6.2
       karma-source-map-support: 1.4.0
       less: 4.1.1(supports-color@6.1.0)
-      less-loader: 7.3.0(less@4.1.1(supports-color@6.1.0))(webpack@4.44.2(supports-color@6.1.0))
-      license-webpack-plugin: 2.3.11(webpack@4.44.2(supports-color@6.1.0))
+      less-loader: 7.3.0(less@4.1.1(supports-color@6.1.0))(webpack@4.47.0(supports-color@6.1.0))
+      license-webpack-plugin: 2.3.11(webpack@4.47.0(supports-color@6.1.0))
       loader-utils: 2.0.0
-      mini-css-extract-plugin: 1.3.5(webpack@4.44.2(supports-color@6.1.0))
+      mini-css-extract-plugin: 1.3.5(webpack@4.47.0(supports-color@6.1.0))
       minimatch: 3.0.4
       open: 7.4.0
       ora: 5.3.0
@@ -6704,35 +6711,35 @@ snapshots:
       pnp-webpack-plugin: 1.6.4(typescript@4.1.6)
       postcss: 8.2.15
       postcss-import: 14.0.0(postcss@8.2.15)
-      postcss-loader: 4.2.0(postcss@8.2.15)(webpack@4.44.2(supports-color@6.1.0))
-      raw-loader: 4.0.2(webpack@4.44.2(supports-color@6.1.0))
+      postcss-loader: 4.2.0(postcss@8.2.15)(webpack@4.47.0(supports-color@6.1.0))
+      raw-loader: 4.0.2(webpack@4.47.0(supports-color@6.1.0))
       regenerator-runtime: 0.13.7
       resolve-url-loader: 4.0.0
       rimraf: 3.0.2
       rollup: 2.38.4
       rxjs: 6.6.3
       sass: 1.32.6
-      sass-loader: 10.1.1(sass@1.32.6)(webpack@4.44.2(supports-color@6.1.0))
+      sass-loader: 10.1.1(sass@1.32.6)(webpack@4.47.0(supports-color@6.1.0))
       semver: 7.3.4
       source-map: 0.7.3
-      source-map-loader: 1.1.3(webpack@4.44.2(supports-color@6.1.0))
+      source-map-loader: 1.1.3(webpack@4.47.0(supports-color@6.1.0))
       source-map-support: 0.5.19
-      speed-measure-webpack-plugin: 1.4.2(webpack@4.44.2(supports-color@6.1.0))
-      style-loader: 2.0.0(webpack@4.44.2(supports-color@6.1.0))
+      speed-measure-webpack-plugin: 1.4.2(webpack@4.47.0(supports-color@6.1.0))
+      style-loader: 2.0.0(webpack@4.47.0(supports-color@6.1.0))
       stylus: 0.54.8(supports-color@6.1.0)
-      stylus-loader: 4.3.3(stylus@0.54.8(supports-color@6.1.0))(webpack@4.44.2(supports-color@6.1.0))
+      stylus-loader: 4.3.3(stylus@0.54.8(supports-color@6.1.0))(webpack@4.47.0(supports-color@6.1.0))
       terser: 5.5.1
-      terser-webpack-plugin: 4.2.3(bluebird@3.7.2)(webpack@4.44.2(supports-color@6.1.0))
+      terser-webpack-plugin: 4.2.3(bluebird@3.7.2)(webpack@4.47.0(supports-color@6.1.0))
       text-table: 0.2.0
       tree-kill: 1.2.2
       typescript: 4.1.6
-      webpack: 4.44.2(supports-color@6.1.0)
-      webpack-dev-middleware: 3.7.2(webpack@4.44.2(supports-color@6.1.0))
-      webpack-dev-server: 3.11.3(webpack@4.44.2(supports-color@6.1.0))
+      webpack: 4.47.0(supports-color@6.1.0)
+      webpack-dev-middleware: 3.7.2(webpack@4.47.0(supports-color@6.1.0))
+      webpack-dev-server: 3.11.3(webpack@4.47.0(supports-color@6.1.0))
       webpack-merge: 5.7.3
       webpack-sources: 2.2.0
-      webpack-subresource-integrity: 1.5.2(webpack@4.44.2(supports-color@6.1.0))
-      worker-plugin: 5.0.0(webpack@4.44.2(supports-color@6.1.0))
+      webpack-subresource-integrity: 1.5.2(webpack@4.47.0(supports-color@6.1.0))
+      worker-plugin: 5.0.0(webpack@4.47.0(supports-color@6.1.0))
     optionalDependencies:
       karma: 6.4.4(debug@4.4.3(supports-color@6.1.0))(supports-color@6.1.0)
       protractor: 7.0.0(supports-color@6.1.0)
@@ -6758,13 +6765,13 @@ snapshots:
       typescript: 4.1.5
       webpack-sources: 2.2.0
 
-  '@angular-devkit/build-webpack@0.1102.19(webpack-dev-server@3.11.3(webpack@4.44.2(supports-color@6.1.0)))(webpack@4.44.2(supports-color@6.1.0))':
+  '@angular-devkit/build-webpack@0.1102.19(webpack-dev-server@3.11.3(webpack@4.47.0(supports-color@6.1.0)))(webpack@4.47.0(supports-color@6.1.0))':
     dependencies:
       '@angular-devkit/architect': 0.1102.19
       '@angular-devkit/core': 11.2.19
       rxjs: 6.6.3
-      webpack: 4.44.2(supports-color@6.1.0)
-      webpack-dev-server: 3.11.3(webpack@4.44.2(supports-color@6.1.0))
+      webpack: 4.47.0(supports-color@6.1.0)
+      webpack-dev-server: 3.11.3(webpack@4.47.0(supports-color@6.1.0))
 
   '@angular-devkit/core@11.2.19':
     dependencies:
@@ -7749,13 +7756,13 @@ snapshots:
 
   '@leichtgewicht/ip-codec@2.0.5': {}
 
-  '@ngtools/webpack@11.2.19(@angular/compiler-cli@11.2.14(@angular/compiler@11.2.14)(supports-color@6.1.0)(typescript@4.1.6))(typescript@4.1.6)(webpack@4.44.2(supports-color@6.1.0))':
+  '@ngtools/webpack@11.2.19(@angular/compiler-cli@11.2.14(@angular/compiler@11.2.14)(supports-color@6.1.0)(typescript@4.1.6))(typescript@4.1.6)(webpack@4.47.0(supports-color@6.1.0))':
     dependencies:
       '@angular-devkit/core': 11.2.19
       '@angular/compiler-cli': 11.2.14(@angular/compiler@11.2.14)(supports-color@6.1.0)(typescript@4.1.6)
       enhanced-resolve: 5.7.0
       typescript: 4.1.6
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       webpack-sources: 2.2.0
 
   '@nodelib/fs.scandir@2.1.5':
@@ -8436,14 +8443,14 @@ snapshots:
 
   axobject-query@2.2.0: {}
 
-  babel-loader@8.2.2(@babel/core@7.12.10(supports-color@6.1.0))(webpack@4.44.2(supports-color@6.1.0)):
+  babel-loader@8.2.2(@babel/core@7.12.10(supports-color@6.1.0))(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       '@babel/core': 7.12.10(supports-color@6.1.0)
       find-cache-dir: 3.3.1
       loader-utils: 1.4.2
       make-dir: 3.1.0
       schema-utils: 2.7.1
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   bail@1.0.5: {}
 
@@ -8665,7 +8672,7 @@ snapshots:
       bluebird: 3.7.2
       chownr: 1.1.4
       figgy-pudding: 3.5.2
-      glob: 7.1.6
+      glob: 7.2.3
       graceful-fs: 4.2.12
       infer-owner: 1.0.4
       lru-cache: 5.1.1
@@ -8855,9 +8862,9 @@ snapshots:
       safe-buffer: 5.2.1
       to-buffer: 1.2.2
 
-  circular-dependency-plugin@5.2.2(webpack@4.44.2(supports-color@6.1.0)):
+  circular-dependency-plugin@5.2.2(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   class-utils@0.3.6:
     dependencies:
@@ -9055,7 +9062,7 @@ snapshots:
 
   copy-descriptor@0.1.1: {}
 
-  copy-webpack-plugin@6.3.2(bluebird@3.7.2)(webpack@4.44.2(supports-color@6.1.0)):
+  copy-webpack-plugin@6.3.2(bluebird@3.7.2)(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       cacache: 15.0.5(bluebird@3.7.2)
       fast-glob: 3.3.3
@@ -9067,7 +9074,7 @@ snapshots:
       p-limit: 3.1.0
       schema-utils: 3.3.0
       serialize-javascript: 5.0.1
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       webpack-sources: 1.4.3
     transitivePeerDependencies:
       - bluebird
@@ -9167,7 +9174,7 @@ snapshots:
     dependencies:
       postcss: 8.2.15
 
-  css-loader@5.0.1(webpack@4.44.2(supports-color@6.1.0)):
+  css-loader@5.0.1(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       camelcase: 6.3.0
       cssesc: 3.0.0
@@ -9181,7 +9188,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       schema-utils: 3.3.0
       semver: 7.3.4
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   css-parse@2.0.0:
     dependencies:
@@ -10105,11 +10112,11 @@ snapshots:
     dependencies:
       flat-cache: 3.2.0
 
-  file-loader@6.2.0(webpack@4.44.2(supports-color@6.1.0)):
+  file-loader@6.2.0(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       loader-utils: 2.0.0
       schema-utils: 3.3.0
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   file-uri-to-path@1.0.0:
     optional: true
@@ -11239,13 +11246,13 @@ snapshots:
 
   known-css-properties@0.21.0: {}
 
-  less-loader@7.3.0(less@4.1.1(supports-color@6.1.0))(webpack@4.44.2(supports-color@6.1.0)):
+  less-loader@7.3.0(less@4.1.1(supports-color@6.1.0))(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       klona: 2.0.6
       less: 4.1.1(supports-color@6.1.0)
       loader-utils: 2.0.0
       schema-utils: 3.3.0
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   less-plugin-clean-css@1.6.0:
     dependencies:
@@ -11285,12 +11292,12 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  license-webpack-plugin@2.3.11(webpack@4.44.2(supports-color@6.1.0)):
+  license-webpack-plugin@2.3.11(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       '@types/webpack-sources': 0.1.12
       webpack-sources: 1.4.3
     optionalDependencies:
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   lie@3.3.0:
     dependencies:
@@ -11438,7 +11445,7 @@ snapshots:
 
   md5.js@1.3.5:
     dependencies:
-      hash-base: 3.0.5
+      hash-base: 3.1.2
       inherits: 2.0.4
       safe-buffer: 5.2.1
 
@@ -11561,11 +11568,11 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  mini-css-extract-plugin@1.3.5(webpack@4.44.2(supports-color@6.1.0)):
+  mini-css-extract-plugin@1.3.5(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       loader-utils: 2.0.0
       schema-utils: 3.3.0
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       webpack-sources: 1.4.3
 
   minimalistic-assert@1.0.1: {}
@@ -12285,7 +12292,7 @@ snapshots:
     dependencies:
       postcss: 7.0.39
 
-  postcss-loader@4.2.0(postcss@8.2.15)(webpack@4.44.2(supports-color@6.1.0)):
+  postcss-loader@4.2.0(postcss@8.2.15)(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       cosmiconfig: 7.1.0
       klona: 2.0.6
@@ -12293,7 +12300,7 @@ snapshots:
       postcss: 8.2.15
       schema-utils: 3.3.0
       semver: 7.3.4
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   postcss-media-query-parser@0.2.3: {}
 
@@ -12645,11 +12652,11 @@ snapshots:
       iconv-lite: 0.4.24
       unpipe: 1.0.0
 
-  raw-loader@4.0.2(webpack@4.44.2(supports-color@6.1.0)):
+  raw-loader@4.0.2(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       loader-utils: 2.0.0
       schema-utils: 3.3.0
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   react-is@16.13.1: {}
 
@@ -12988,14 +12995,14 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass-loader@10.1.1(sass@1.32.6)(webpack@4.44.2(supports-color@6.1.0)):
+  sass-loader@10.1.1(sass@1.32.6)(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       klona: 2.0.6
       loader-utils: 2.0.0
       neo-async: 2.6.2
       schema-utils: 3.3.0
       semver: 7.3.4
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
     optionalDependencies:
       sass: 1.32.6
 
@@ -13297,14 +13304,14 @@ snapshots:
 
   source-map-js@1.3.0: {}
 
-  source-map-loader@1.1.3(webpack@4.44.2(supports-color@6.1.0)):
+  source-map-loader@1.1.3(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       abab: 2.0.6
       iconv-lite: 0.6.3
       loader-utils: 2.0.0
       schema-utils: 3.3.0
       source-map: 0.6.1
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       whatwg-mimetype: 2.3.0
 
   source-map-resolve@0.5.3:
@@ -13376,10 +13383,10 @@ snapshots:
 
   specificity@0.4.1: {}
 
-  speed-measure-webpack-plugin@1.4.2(webpack@4.44.2(supports-color@6.1.0)):
+  speed-measure-webpack-plugin@1.4.2(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       chalk: 4.1.2
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   split-string@3.1.0:
     dependencies:
@@ -13554,11 +13561,11 @@ snapshots:
 
   strip-url-auth@1.0.1: {}
 
-  style-loader@2.0.0(webpack@4.44.2(supports-color@6.1.0)):
+  style-loader@2.0.0(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       loader-utils: 2.0.0
       schema-utils: 3.3.0
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   style-search@0.1.0: {}
 
@@ -13664,7 +13671,7 @@ snapshots:
       - postcss-markdown
       - supports-color
 
-  stylus-loader@4.3.3(stylus@0.54.8(supports-color@6.1.0))(webpack@4.44.2(supports-color@6.1.0)):
+  stylus-loader@4.3.3(stylus@0.54.8(supports-color@6.1.0))(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       fast-glob: 3.3.3
       klona: 2.0.6
@@ -13672,7 +13679,7 @@ snapshots:
       normalize-path: 3.0.0
       schema-utils: 3.3.0
       stylus: 0.54.8(supports-color@6.1.0)
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   stylus@0.54.8(supports-color@6.1.0):
     dependencies:
@@ -13745,7 +13752,7 @@ snapshots:
       mkdirp: 1.0.4
       yallist: 4.0.0
 
-  terser-webpack-plugin@1.4.6(webpack@4.44.2(supports-color@6.1.0)):
+  terser-webpack-plugin@1.4.6(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       cacache: 12.0.4
       find-cache-dir: 2.1.0
@@ -13754,11 +13761,11 @@ snapshots:
       serialize-javascript: 4.0.0
       source-map: 0.6.1
       terser: 4.8.2
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       webpack-sources: 1.4.3
       worker-farm: 1.7.0
 
-  terser-webpack-plugin@4.2.3(bluebird@3.7.2)(webpack@4.44.2(supports-color@6.1.0)):
+  terser-webpack-plugin@4.2.3(bluebird@3.7.2)(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       cacache: 15.0.5(bluebird@3.7.2)
       find-cache-dir: 3.3.1
@@ -13768,7 +13775,7 @@ snapshots:
       serialize-javascript: 5.0.1
       source-map: 0.6.1
       terser: 5.5.1
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       webpack-sources: 1.4.3
     transitivePeerDependencies:
       - bluebird
@@ -13778,7 +13785,7 @@ snapshots:
       acorn: 8.19.2
       commander: 2.20.3
       source-map: 0.6.1
-      source-map-support: 0.5.19
+      source-map-support: 0.5.21
 
   terser@5.5.1:
     dependencies:
@@ -14255,16 +14262,16 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  webpack-dev-middleware@3.7.2(webpack@4.44.2(supports-color@6.1.0)):
+  webpack-dev-middleware@3.7.2(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       memory-fs: 0.4.1
       mime: 2.6.0
       mkdirp: 0.5.6
       range-parser: 1.3.0
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       webpack-log: 2.0.0
 
-  webpack-dev-server@3.11.3(webpack@4.44.2(supports-color@6.1.0)):
+  webpack-dev-server@3.11.3(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       ansi-html-community: 0.0.8
       bonjour: 3.5.1
@@ -14295,8 +14302,8 @@ snapshots:
       strip-ansi: 3.0.1
       supports-color: 6.1.0
       url: 0.11.4
-      webpack: 4.44.2(supports-color@6.1.0)
-      webpack-dev-middleware: 3.7.2(webpack@4.44.2(supports-color@6.1.0))
+      webpack: 4.47.0(supports-color@6.1.0)
+      webpack-dev-middleware: 3.7.2(webpack@4.47.0(supports-color@6.1.0))
       webpack-log: 2.0.0
       ws: 6.2.8
       yargs: 13.3.2
@@ -14324,12 +14331,12 @@ snapshots:
       source-list-map: 2.0.1
       source-map: 0.6.1
 
-  webpack-subresource-integrity@1.5.2(webpack@4.44.2(supports-color@6.1.0)):
+  webpack-subresource-integrity@1.5.2(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
       webpack-sources: 1.4.3
 
-  webpack@4.44.2(supports-color@6.1.0):
+  webpack@4.47.0(supports-color@6.1.0):
     dependencies:
       '@webassemblyjs/ast': 1.9.0
       '@webassemblyjs/helper-module-context': 1.9.0
@@ -14351,7 +14358,7 @@ snapshots:
       node-libs-browser: 2.2.1
       schema-utils: 1.0.0
       tapable: 1.1.3
-      terser-webpack-plugin: 1.4.6(webpack@4.44.2(supports-color@6.1.0))
+      terser-webpack-plugin: 1.4.6(webpack@4.47.0(supports-color@6.1.0))
       watchpack: 1.7.5(supports-color@6.1.0)
       webpack-sources: 1.4.3
     transitivePeerDependencies:
@@ -14436,10 +14443,10 @@ snapshots:
     dependencies:
       errno: 0.1.8
 
-  worker-plugin@5.0.0(webpack@4.44.2(supports-color@6.1.0)):
+  worker-plugin@5.0.0(webpack@4.47.0(supports-color@6.1.0)):
     dependencies:
       loader-utils: 1.4.2
-      webpack: 4.44.2(supports-color@6.1.0)
+      webpack: 4.47.0(supports-color@6.1.0)
 
   wrap-ansi@5.1.0:
     dependencies:
