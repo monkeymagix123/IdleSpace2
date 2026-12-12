@@ -1,0 +1,6 @@
+allowBuilds:
+  '@angular/cli': true
+  core-js: true
+  core-js-pure: true
+  ejs: true
+  fsevents: true

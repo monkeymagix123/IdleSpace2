@@ -44,9 +44,9 @@ export class Research extends Job implements IUnlockable, IBase {
   visLevel = 0;
   private originalName: string;
   private _max2 = 1;
-  private _maxRes;
+  private _maxRes: number;
   get max() {
-    return this._maxRes;
+    return this._maxRes ?? this._max2;
   }
   set max(val: number) {
     this._max2 = val;
