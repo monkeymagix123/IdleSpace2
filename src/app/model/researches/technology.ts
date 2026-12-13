@@ -24,6 +24,7 @@ export class Technology implements IBase, IUnlockable, ITechnologyData {
   ratio = 1.2;
   progressPercent = 0;
   priority = 50;
+  researchEnabled = true;
   total = ZERO;
   darkColor: string;
   lightColor: string;
@@ -94,7 +95,8 @@ export class Technology implements IBase, IUnlockable, ITechnologyData {
       i: this.id,
       q: this.quantity,
       p: this.progress,
-      r: this.priority
+      r: this.priority,
+      e: this.researchEnabled
     };
   }
   load(data: any): boolean {
@@ -110,6 +112,7 @@ export class Technology implements IBase, IUnlockable, ITechnologyData {
     if ("r" in data) {
       this.priority = data.r;
     }
+    this.researchEnabled = data.e !== false;
     return true;
   }
   //#endregion

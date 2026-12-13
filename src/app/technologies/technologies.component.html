@@ -3,6 +3,27 @@
   Technologies improve research speed, max ship module level, drone modding and
   more.
 </p>
+<p>
+  <label nz-checkbox [(ngModel)]="ms.game.researchManager.balanceTechnologies">
+    Keep technologies around the same level
+  </label>
+  <i
+    nz-icon
+    nzType="info-circle"
+    nzTheme="outline"
+    nz-popover
+    nzPopoverTrigger="hover"
+    nzPopoverTitle="Keep technologies around the same level"
+    nzPopoverContent="Research goes to the lowest-level unlocked technologies with positive priority. Technologies ahead of them resume research once the others catch up. Individual research toggles are suspended while this option is on."
+  ></i>
+  <br />
+  <label
+    nz-checkbox
+    [(ngModel)]="ms.game.researchManager.showTechnologyResearchToggles"
+  >
+    Show individual research toggles
+  </label>
+</p>
 <div fxLayout="row wrap" fxLayoutGap="0.5rem">
   <nz-card
     [nzTitle]="cardTitle"
@@ -62,6 +83,15 @@
       ></nz-input-number>
     </ng-template>
     <app-progress [progress]="tech.progressPercent"></app-progress>
+    <label
+      *ngIf="ms.game.researchManager.showTechnologyResearchToggles"
+      nz-checkbox
+      [(ngModel)]="tech.researchEnabled"
+      [nzDisabled]="ms.game.researchManager.balanceTechnologies"
+      [attr.aria-label]="'Research ' + tech.name"
+    >
+      Enable research
+    </label>
 
     <ng-template #descriptionPop>
       <div class="desc-popover">

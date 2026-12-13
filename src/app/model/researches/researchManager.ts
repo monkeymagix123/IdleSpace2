@@ -32,6 +32,8 @@ export class ResearchManager extends JobManager {
   backlog: Research[];
   technologies: Technology[];
   unlockedTechnologies: Technology[];
+  balanceTechnologies = false;
+  showTechnologyResearchToggles = false;
   researchPriority = 50;
   researchPerSec = ZERO;
   techPerSec = ZERO;
@@ -635,12 +637,27 @@ export class ResearchManager extends JobManager {
       }
     }
 
-    const techProg = prog.minus(resProg).plus(notAdded);
-    let sum = 0;
-    for (let i = 0, n = this.unlockedTechnologies.length; i < n; i++) {
-      sum += this.unlockedTechnologies[i].priority;
+    let technologies = this.unlockedTechnologies.filter(
+      (tech) =>
+        tech.priority > 0 && (this.balanceTechnologies || tech.researchEnabled)
+    );
+    if (!technologies.length) {
+      this.techPerSec = ZERO;
+      return ZERO;
     }
-    this.unlockedTechnologies.forEach((tech) => {
+    if (this.balanceTechnologies) {
+      const lowestLevel = technologies.reduce(
+        (lowest, tech) => lowest.min(tech.quantity),
+        technologies[0].quantity
+      );
+      technologies = technologies.filter((tech) =>
+        tech.quantity.eq(lowestLevel)
+      );
+    }
+
+    const techProg = prog.minus(resProg).plus(notAdded);
+    const sum = technologies.reduce((total, tech) => total + tech.priority, 0);
+    technologies.forEach((tech) => {
       tech.addProgress(techProg.times(tech.priority / sum));
     });
     return ZERO;
@@ -680,6 +697,8 @@ export class ResearchManager extends JobManager {
       e: this.unlockedTechnologies.map((t) => t.getSave()),
       r: this.researchPriority,
       s: this.sort,
+      bt: this.balanceTechnologies,
+      st: this.showTechnologyResearchToggles,
       o: this.researches
         .filter(
           (res) =>
@@ -699,6 +718,8 @@ export class ResearchManager extends JobManager {
     this.toDo = [];
     this.done = [];
     this.backlog = [];
+    this.balanceTechnologies = data.bt === true;
+    this.showTechnologyResearchToggles = data.st === true;
     if ("k" in data) this.newJobsOnBacklog = data.k;
     if ("s" in data) {
       this.sort = data.s;

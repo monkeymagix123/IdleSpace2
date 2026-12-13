@@ -1,4 +1,26 @@
-<form nz-form>
+<form nz-form (ngSubmit)="setAllMinPercent()">
+  <nz-form-item>
+    <nz-form-label nzFor="allMinPercent">Set all min ships %</nz-form-label>
+    <nz-form-control>
+      <nz-input-number
+        [(ngModel)]="allMinPercent"
+        [nzMin]="0"
+        [nzMax]="100"
+        [nzStep]="1"
+        nzSize="small"
+        name="allMinPercent"
+        id="allMinPercent"
+      ></nz-input-number>
+      <button
+        nz-button
+        nzSize="small"
+        type="submit"
+        [disabled]="allMinPercent == null"
+      >
+        Apply
+      </button>
+    </nz-form-control>
+  </nz-form-item>
   <ng-container
     *ngFor="let opt of ms.game.enemyManager.autoAttackOptions; let i = index"
   >
