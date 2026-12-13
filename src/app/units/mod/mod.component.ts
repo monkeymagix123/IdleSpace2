@@ -98,6 +98,9 @@ export class ModComponent
       .toNumber();
   }
   getUnit(id: string) {
+    if (this.unit) {
+      this.unit.modPage = false;
+    }
     this.unit = this.ms.game.resourceManager.workers.find((u) => id === u.id);
     this.unit.modPage = true;
     this.unit.modStack.mods.forEach((m) => {
