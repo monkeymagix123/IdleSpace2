@@ -1038,7 +1038,7 @@ export const RESEARCHES: IResearchData[] = [
   {
     id: "spe1-6",
     max: 10,
-    name: "Advanced Dreadnought",
+    name: "Advanced Colossus",
     description: "Improved Colossus build speed.",
     type: TECHNOLOGIES.MilitaryEngineering,
     shipProductionBonus: [{ shipType: 11, multi: 5 }]
