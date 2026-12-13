@@ -521,7 +521,7 @@ export class PrestigeManager {
     moreComputing.name = "Computing Regeneration";
     moreComputing.description =
       "Increase computing regeneration by " + COMPUTING_SEC_BONUS * 100 + "%";
-    co.computingStack.bonuses.push(
+    co.computingStackMulti.bonuses.push(
       new Bonus(moreComputing, new Decimal(COMPUTING_SEC_BONUS))
     );
 
