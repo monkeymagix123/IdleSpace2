@@ -24,7 +24,8 @@
   },
   "private": true,
   "overrides": {
-    "webpack@4.44.2": "4.47.0"
+    "webpack@4.44.2": "4.47.0",
+    "loader-utils@2.0.0": "2.0.4"
   },
   "dependencies": {
     "@angular/animations": "^11.2.14",
