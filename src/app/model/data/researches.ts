@@ -1255,7 +1255,7 @@ export const RESEARCHES: IResearchData[] = [
   {
     id: "spe3-33",
     max: 10,
-    name: "improved Propulsion",
+    name: "Improved Propulsion",
     description: "Improve ships speed and acceleration.",
     type: TECHNOLOGIES.Propulsion,
     speedMulti: 0.15,
