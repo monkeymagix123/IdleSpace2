@@ -61,7 +61,7 @@ export const CHALLENGES: IChallengeData[] = [
       "Your Experience Multiplier will reset to one. You can use only Extra Small ship modules.",
     rewards: [
       "Unlock Titan size",
-      "Workers yeild " + XS_CHALLENGE_REWARD * 100 + "% more x completion"
+      "Workers yield " + XS_CHALLENGE_REWARD * 100 + "% more x completion"
     ],
     unlockLevel: 300,
     startLevel: 100,
@@ -76,7 +76,7 @@ export const CHALLENGES: IChallengeData[] = [
       ", excess will be lost. Science can be used to search enemies without limitations.",
     rewards: [
       "Repeatable research can be repeated one more times x completion",
-      "Scientists yeild " +
+      "Scientists yield " +
         SCIENCE_CHALLENGE_SCIENTIST_MULTI * 100 +
         "% more science",
       "+ " + SCIENCE_CHALLENGE_WAR_MULTI * 100 + "% science from battles"
@@ -91,7 +91,7 @@ export const CHALLENGES: IChallengeData[] = [
     description:
       "Your Experience Multiplier will reset to one. Nuke specialist doesn't unlock.",
     rewards: [
-      "Nuke specialists yeild " + NUKE_CHALLENGE_EFF_MULTI * 100 + "% more",
+      "Nuke specialists yield " + NUKE_CHALLENGE_EFF_MULTI * 100 + "% more",
       "+" + NUKE_CHALLENGE_STORAGE_MULTI * 100 + " % nuke storage"
     ],
     unlockLevel: 200,

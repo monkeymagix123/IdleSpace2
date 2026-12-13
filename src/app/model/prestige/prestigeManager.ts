@@ -440,7 +440,7 @@ export class PrestigeManager {
     moreWork.id = "C3";
     moreWork.name = "More Work";
     moreWork.description =
-      "Workers yeild and consume " + MORE_PRODUCTION + "% more";
+      "Workers yield and consume " + MORE_PRODUCTION + "% more";
     rm.worker.prodAllBonus.bonuses.push(
       new Bonus(moreWork, new Decimal(MORE_PRODUCTION))
     );
@@ -455,7 +455,7 @@ export class PrestigeManager {
     moreScience.id = "H1";
     moreScience.name = "More Science";
     moreScience.description =
-      "Scientist yeild and consume " + MORE_PRODUCTION * 100 + "% more";
+      "Scientist yield and consume " + MORE_PRODUCTION * 100 + "% more";
     rm.scientist.prodAllBonus.bonuses.push(
       new Bonus(moreScience, new Decimal(MORE_PRODUCTION))
     );
@@ -470,7 +470,7 @@ export class PrestigeManager {
     moreAlloy.id = "A1";
     moreAlloy.name = "More Alloy";
     moreAlloy.description =
-      "Metallurgists yeild and consume " + MORE_PRODUCTION * 100 + "% more";
+      "Metallurgists yield and consume " + MORE_PRODUCTION * 100 + "% more";
     rm.metallurgist.prodAllBonus.bonuses.push(
       new Bonus(moreAlloy, new Decimal(MORE_PRODUCTION))
     );
@@ -587,7 +587,7 @@ export class PrestigeManager {
     energyProduction.id = "E1";
     energyProduction.name = "Energy Production";
     energyProduction.description =
-      "Technicians yeild " + ENERGY_PRODUCTION_PRESTIGE * 100 + "% more";
+      "Technicians yield " + ENERGY_PRODUCTION_PRESTIGE * 100 + "% more";
 
     const energyStorage = new PrestigePoint();
     energyStorage.id = "E2";
@@ -612,7 +612,7 @@ export class PrestigeManager {
     moreMining.id = "M1";
     moreMining.name = "More Metal";
     moreMining.description =
-      "Miners yeild and consume " + MINING_PRESTIGE * 100 + "% more";
+      "Miners yield and consume " + MINING_PRESTIGE * 100 + "% more";
 
     rm.miner.prodAllBonus.bonuses.push(
       new Bonus(moreMining, new Decimal(MINING_PRESTIGE))
