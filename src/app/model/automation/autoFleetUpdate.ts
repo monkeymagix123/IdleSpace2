@@ -7,6 +7,7 @@ export class AutoFleetUpdate extends AbstractAutobuyer {
   id = "fu";
   maxRatio = 5;
   allowDowngrade = false;
+  keepModuleLevelsEqual = false;
   automate(): boolean {
     const game = Game.getGame();
     if (!game.resourceManager.worker.unlocked) return false;
@@ -54,23 +55,32 @@ export class AutoFleetUpdate extends AbstractAutobuyer {
       // Check if an update is needed
       let copy = design.getCopy(false, false);
       let up = false;
-      let newMinMax = Number.POSITIVE_INFINITY;
+      const newMinMax = copy.modules.reduce(
+        (min, mod) => Math.min(min, mod.module.maxLevel - 1, maxLevel),
+        Number.POSITIVE_INFINITY
+      );
+      if (
+        this.keepModuleLevelsEqual &&
+        !this.allowDowngrade &&
+        copy.modules.some((mod) => mod.level > newMinMax)
+      ) {
+        continue;
+      }
       copy.modules.forEach((mod) => {
-        const max = Math.min(mod.module.maxLevel - 1, maxLevel);
+        const max = this.keepModuleLevelsEqual
+          ? newMinMax
+          : Math.min(mod.module.maxLevel - 1, maxLevel);
 
         if (mod.level < max || (this.allowDowngrade && mod.level !== max)) {
           mod.level = max;
           up = true;
-        }
-        if (max < newMinMax) {
-          newMinMax = max;
         }
       });
 
       if (up) {
         copy.reload();
         //  If not valid, try to decrease module level
-        if (!copy.valid) {
+        if (!copy.valid && !this.keepModuleLevelsEqual) {
           copy = design.getCopy(false, false);
           up = false;
           copy.modules.forEach((mod) => {
@@ -94,12 +104,14 @@ export class AutoFleetUpdate extends AbstractAutobuyer {
     const ret = super.getSave();
     if (this.maxRatio > 0) ret.mr = this.maxRatio;
     if (this.allowDowngrade) ret.A = this.allowDowngrade;
+    if (this.keepModuleLevelsEqual) ret.E = this.keepModuleLevelsEqual;
     return ret;
   }
   load(save: any): boolean {
     if (super.load(save)) {
       if ("mr" in save && typeof save.mr === "number") this.maxRatio = save.mr;
       if ("A" in save) this.allowDowngrade = save.A as boolean;
+      this.keepModuleLevelsEqual = save.E === true;
       return true;
     }
   }
