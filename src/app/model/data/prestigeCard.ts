@@ -96,7 +96,7 @@ export const PRESTIGE_CARDS: ICardData[] = [
     name: "Storage",
     description:
       "Increases energy, components and nuke storage by " +
-      MORE_STORAGE_CARD +
+      MORE_STORAGE_CARD * 100 +
       "%.",
     icon: "database"
   },
@@ -201,7 +201,7 @@ export const PRESTIGE_CARDS: ICardData[] = [
     id: "w8",
     name: "More fleet capacity",
     description:
-      "+" + FLEET_CAPACITY_CARD + " fleet capacity." + FLEET_CAPACITY,
+      "+" + FLEET_CAPACITY_CARD + " fleet capacity",
     icon: "my:strafe"
   },
   {

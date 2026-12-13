@@ -219,7 +219,7 @@ export const MORE_UP_PRESTIGE = 1;
 export const SIX_HOURS = 3600 * 6;
 export const BETTER_SPACE_STATION_PRESTIGE = 0.5;
 export const AUTOMATION_UNLOCKED_LEVEL = 2;
-export const MOD_LEVEL_PRESTIGE = 0.01;
+export const MOD_LEVEL_PRESTIGE = 0.0001;
 export const SHIP_JOB_PRESTIGE = 0.01;
 export const CIV_JOB_BUILD_SPEED = 0.01;
 export const MEGA_JOB_BUILD_SPEED = 0.02;
@@ -292,7 +292,7 @@ export const NO_MULTIPLIER_MULTI = 0.15;
 export const PRESTIGE_POINT_QUANTITY = new Decimal(1e3);
 export const PRESTIGE_TECH_UNLOCK = 1e4;
 export const MORE_STORAGE_PRESTIGE = 0.2;
-export const MORE_STORAGE_CARD = 1e3;
+export const MORE_STORAGE_CARD = 10;
 
 // Achievements
 export const ACK_LEVEL_STR = "#level@";

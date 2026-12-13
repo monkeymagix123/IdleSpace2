@@ -90,8 +90,7 @@ export class Module implements IUnlockable {
       this.maxLevel *
       (1 +
         (Game.getGame().prestigeManager.modLevelPrestige.quantity.toNumber() *
-          MOD_LEVEL_PRESTIGE) /
-          100);
+          MOD_LEVEL_PRESTIGE));
     this.maxLevel = Math.floor(this.maxLevel);
   }
   unlock(): boolean {

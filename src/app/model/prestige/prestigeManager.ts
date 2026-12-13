@@ -47,6 +47,7 @@ import {
   MORE_STORAGE_PRESTIGE,
   MORE_STORAGE_CARD,
   FLEET_CAPACITY_CARD,
+  NAVAL_CAP_CARD_MULTI,
   DRONE_PRESTIGE_QUANTITY,
   PRESTIGE_PRICE_SUPER,
   FLEET_CAPACITY_PRESTIGE
@@ -359,7 +360,10 @@ export class PrestigeManager {
     miscList.push(moreSpaceStationSpace);
     Game.getGame().resourceManager.spaceStations.forEach((spaceStation) => {
       spaceStation.habSpaceStack.bonuses.push(
-        new Bonus(moreSpaceStationSpace, new Decimal(MORE_UP_PRESTIGE))
+        new Bonus(
+          moreSpaceStationSpace,
+          new Decimal(BETTER_SPACE_STATION_PRESTIGE)
+        )
       );
     });
 
@@ -397,7 +401,7 @@ export class PrestigeManager {
     this.modLevelPrestige.id = "Y1";
     this.modLevelPrestige.name = "Higher modules level";
     this.modLevelPrestige.description =
-      "Increases all ships module level by " + MOD_LEVEL_PRESTIGE * 100 + "%";
+      "Increases max module level by " + MOD_LEVEL_PRESTIGE * 100 + "%";
 
     this.shipJobPrestige = new PrestigePoint();
     this.shipJobPrestige.id = "Y2";
@@ -420,27 +424,27 @@ export class PrestigeManager {
     civBuildPrestige.id = "C1";
     civBuildPrestige.name = "Faster civilian construction";
     civBuildPrestige.description =
-      "Increase all civilian job build speed by " + CIV_JOB_BUILD_SPEED + "%";
+      "Increase all civilian job build speed by " + CIV_JOB_BUILD_SPEED * 100 + "%";
     cm.commonBonuses.push(
       new Bonus(civBuildPrestige, new Decimal(CIV_JOB_BUILD_SPEED))
     );
 
     const megaPrestige = new PrestigePoint();
     megaPrestige.id = "C2";
-    megaPrestige.name = "Faster mega structure construction";
+    megaPrestige.name = "Faster megastructure construction";
     megaPrestige.description =
-      "Increase all mega structure build speed by " +
-      MEGA_JOB_BUILD_SPEED +
+      "Increase all megastructure build speed by " +
+      MEGA_JOB_BUILD_SPEED * 100 +
       "%";
     cm.megaBonuses.push(
-      new Bonus(civBuildPrestige, new Decimal(CIV_JOB_BUILD_SPEED))
+      new Bonus(megaPrestige, new Decimal(MEGA_JOB_BUILD_SPEED))
     );
 
     const moreWork = new PrestigePoint();
     moreWork.id = "C3";
     moreWork.name = "More Work";
     moreWork.description =
-      "Workers yield and consume " + MORE_PRODUCTION + "% more";
+      "Workers yield and consume " + MORE_PRODUCTION * 100 + "% more";
     rm.worker.prodAllBonus.bonuses.push(
       new Bonus(moreWork, new Decimal(MORE_PRODUCTION))
     );
@@ -784,7 +788,7 @@ export class PrestigeManager {
       new Bonus(this.fleetCapCard, new Decimal(FLEET_CAPACITY_CARD))
     );
     Game.getGame().multiNavalCapStack.bonuses.push(
-      new Bonus(this.navalCapCard, ONE)
+      new Bonus(this.navalCapCard, NAVAL_CAP_CARD_MULTI)
     );
 
     //#endregion
