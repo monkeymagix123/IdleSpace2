@@ -104,7 +104,7 @@ export class AppComponent implements OnInit, OnDestroy {
   @HostListener("window:beforeunload", ["$event"])
   beforeUnloadHandler(event: any) {
     if (this.ms.clearing) return;
-    event.preventDefault();
+    if (this.os.confirmBeforeLeaving) event.preventDefault();
     this.ms.saveSync();
     this.ms.saveToPlayFab();
   }

@@ -37,6 +37,7 @@ export class OptionsService {
   spaceStationNotifications = true;
   listUi = true;
   showDescriptions = true;
+  confirmBeforeLeaving = true;
 
   districtInfo = true;
   operativityInfo = true;
@@ -113,6 +114,7 @@ export class OptionsService {
       s: this.spaceStationNotifications,
       l: this.listUi,
       f: this.showDescriptions,
+      bcl: this.confirmBeforeLeaving,
       en: this.expNoti,
       ed: this.enemyDefeatNoti,
       rn: this.researchNoti,
@@ -146,6 +148,7 @@ export class OptionsService {
     if ("s" in data) this.spaceStationNotifications = data.s;
     if ("l" in data) this.listUi = data.l;
     if ("f" in data) this.showDescriptions = data.f;
+    if ("bcl" in data) this.confirmBeforeLeaving = data.bcl;
     if ("en" in data) this.expNoti = data.en;
     if ("ed" in data) this.enemyDefeatNoti = data.ed;
     if ("rn" in data) this.researchNoti = data.rn;

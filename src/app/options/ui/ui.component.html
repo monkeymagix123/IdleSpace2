@@ -106,6 +106,13 @@
     <nz-switch name="showDesc" [(ngModel)]="os.showDescriptions"></nz-switch>
   </nz-form-item>
 
+  <nz-form-item>
+    <nz-form-label [nzXs]="24" [nzSm]="16" [nzMd]="8" [nzLg]="6" nzFor="bcl">
+      Confirm before leaving site
+    </nz-form-label>
+    <nz-switch name="bcl" [(ngModel)]="os.confirmBeforeLeaving"></nz-switch>
+  </nz-form-item>
+
   <h2>Notifications</h2>
 
   <nz-form-item>
