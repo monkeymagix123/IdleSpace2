@@ -175,7 +175,7 @@ export class Game {
   /**
    * Update function.
    * Works only with resource growing at max rate of x^2
-   * When something reach zero consumers are stopped and it will update again
+   * When something reaches zero consumers are stopped and it will update again
    *
    * @param delta in seconds
    */
