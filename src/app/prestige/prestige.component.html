@@ -21,8 +21,9 @@
       <span>
         Without cards, experience multiplier would be
         <span class="monospace">
-          (1 + max_enemy_level x 0.1)<sup>
-            {{ 1.2 | format }}
+          (1 + max_enemy_level x
+          {{ PRESTIGE_MULTI_PER_LEVEL | number: "1.0-2" }})<sup>
+            {{ PRESTIGE_MULTI_EXP | format }}
           </sup>
         </span>
         =

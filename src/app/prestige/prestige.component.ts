@@ -6,7 +6,12 @@ import {
   AfterViewInit
 } from "@angular/core";
 import { BaseComponentComponent } from "../base-component/base-component.component";
-import { LEVEL_PER_CARD, ENEMY_EXP_START_LEVEL } from "../model/CONSTANTS";
+import {
+  LEVEL_PER_CARD,
+  ENEMY_EXP_START_LEVEL,
+  PRESTIGE_MULTI_PER_LEVEL,
+  PRESTIGE_MULTI_EXP
+} from "../model/CONSTANTS";
 
 @Component({
   selector: "app-prestige",
@@ -17,6 +22,8 @@ import { LEVEL_PER_CARD, ENEMY_EXP_START_LEVEL } from "../model/CONSTANTS";
 export class PrestigeComponent
   extends BaseComponentComponent
   implements OnInit, OnDestroy, AfterViewInit {
+  PRESTIGE_MULTI_PER_LEVEL = PRESTIGE_MULTI_PER_LEVEL;
+  PRESTIGE_MULTI_EXP = PRESTIGE_MULTI_EXP;
   newSlots = 0;
   nextEnemy = 0;
   ngOnInit() {
