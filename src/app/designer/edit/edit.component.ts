@@ -207,12 +207,12 @@ export class EditComponent
       this.isEqual = true;
     }
   }
-  maximize() {
-    this.design.maximize();
+  maximize(sameLevel = false) {
+    this.design.maximize(sameLevel);
     this.design.modules.forEach((mod) => {
       mod.levelUi = MainService.formatPipe.transform(mod.level, true);
-      this.reload();
     });
+    this.reload();
     this.changeEmitter.emit("1");
   }
   isDisabled(): boolean {

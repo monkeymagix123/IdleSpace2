@@ -599,11 +599,12 @@ export class ShipDesign {
 
     return this.shipData;
   }
-  maximize() {
-    this.modules.forEach((mod) => {
-      if (mod.module) {
-        mod.level = Math.floor(mod.module.maxLevel - 1);
-      }
+  maximize(sameLevel = false) {
+    const equipped = this.modules.filter((mod) => mod.module);
+    const maxLevels = equipped.map((mod) => Math.floor(mod.module.maxLevel - 1));
+    const sharedLevel = sameLevel ? Math.min(...maxLevels) : undefined;
+    equipped.forEach((mod, index) => {
+      mod.level = sharedLevel ?? maxLevels[index];
     });
     this.reload(true);
   }
