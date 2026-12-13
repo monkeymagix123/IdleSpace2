@@ -184,7 +184,7 @@ export class DesignInfoComponent
     this.comparisonData.push({
       name: "Explosion dmg.",
       tooltip:
-        "In case of explosion, damage is dealt to attachers. Doesn't work if ships is one shotted or die without explosion.",
+        "In case of explosion, damage is dealt to attackers. Doesn't work if a ship is one-shotted or dies without exploding.",
       icon: "my:explosion-rays",
       iconClass: "damage-color",
       original: this.original.explosionDamage,

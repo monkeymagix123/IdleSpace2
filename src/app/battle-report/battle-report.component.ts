@@ -198,7 +198,7 @@ export class BattleReportComponent
         ret = "Quantity End";
         break;
       case "OneShotted":
-        ret = "One Shotted";
+        ret = "One-Shotted";
         break;
       case "OneShotDone":
         ret = "One Shot Done";
