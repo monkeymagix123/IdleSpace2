@@ -8,7 +8,7 @@ export class WorkerInitiativeSpell extends Spell {
     this.id = this.worker.id + "I";
     this.name = this.worker.name + " initiative";
     this.description =
-      worker.name + " yeilds 40% more, +2% per " + building.name;
+      worker.name + " yield 40% more, +2% per " + building.name;
     this.icon = this.worker.icon;
     this.colorClass = this.worker.colorClass;
     this.duration = 60 * 5 * 1e3;

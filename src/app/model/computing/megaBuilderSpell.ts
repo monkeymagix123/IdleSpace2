@@ -15,7 +15,7 @@ export class MegaBuilderSpell extends Spell {
   price = 5e4;
   constructor() {
     super();
-    this.description = "All drones yeilds (20 + 100*megastructure)% more";
+    this.description = "All drones yield (20 + 100*megastructure)% more";
     const game = Game.getGame();
     const megaUnit: IBase = {
       id: "megaU",

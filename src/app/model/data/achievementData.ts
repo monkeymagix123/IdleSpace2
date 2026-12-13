@@ -46,7 +46,7 @@ export const ACHIEVEMENTS_DATA: IAchievementData[] = [
     description:
       "Reach level " +
       ACK_LEVEL_STR +
-      " with Builders origin. Workers yeilds 50% more.",
+      " with Builders origin. Workers yield 50% more.",
     icon: "fa-s:cog",
     colorClass: "production-color",
     groupId: "or",
