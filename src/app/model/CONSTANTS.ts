@@ -137,8 +137,8 @@ export const ANTI_MISSILES_END_PERCENTAGE = 100;
 
 // Modules
 export const PRICE_GROW_RATE = 1.06;
-export const PRICE_GROW_RATE_2 = 1.03;
-export const PRICE_GROW_RATE_3 = 1.02;
+export const PRICE_GROW_RATE_2 = 1.05;
+export const PRICE_GROW_RATE_3 = 1.04;
 export const SIZE_MULTI = 0.2;
 export const MODULE_ARMOUR = 200;
 export const MODULE_SHIELD = 200;
@@ -203,7 +203,7 @@ export const COMPUTING_TECH_BONUS = 0.01;
 
 //  Prestige
 export const PRESTIGE_MULTI_PER_LEVEL = 0.1;
-export const PRESTIGE_MULTI_EXP = 1.2;
+export const PRESTIGE_MULTI_EXP = 0.8;
 export const PRESTIGE_PRICE = 10;
 export const PRESTIGE_PRICE_SUPER = 1e4;
 export const DRONE_PRESTIGE_START_OFFER = 0.15;
