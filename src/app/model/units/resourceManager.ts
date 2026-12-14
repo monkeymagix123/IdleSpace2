@@ -387,8 +387,15 @@ export class ResourceManager {
         );
       }
 
-      if (Game.getGame().challengeManager.scienceChallenge.isActive) {
+      const unit = this.unlockedProductionUnits[i];
+      if (
+        unit === this.science &&
+        Game.getGame().challengeManager.scienceChallenge.isActive
+      ) {
         this.science.perSec = this.science.perSec.min(SCIENCE_CHALLENGE_LIMIT);
+      }
+      if (unit.devProductionMultiplier !== 1) {
+        unit.perSec = unit.perSec.times(unit.devProductionMultiplier);
       }
 
       // End times

@@ -24,6 +24,7 @@ export class OptionsComponent
   tabPosition = "left";
   readonly showDevPanel = !environment.production;
   readonly gameSpeeds = [0.25, 0.5, 1, 2, 5, 10, 25, 50, 100];
+  readonly productionMultipliers = [0, ...this.gameSpeeds];
   constructor(
     ms: MainService,
     cd: ChangeDetectorRef,

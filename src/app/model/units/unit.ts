@@ -40,6 +40,7 @@ export class Unit implements IBase, IUnlockable {
   quantityUi = new Decimal();
   private _quantityOld = this.quantity;
   perSec = new Decimal();
+  devProductionMultiplier = 1;
   perSecUi = new Decimal();
 
   private _perSecOld = this.perSec;
