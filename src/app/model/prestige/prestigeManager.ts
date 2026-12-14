@@ -910,16 +910,13 @@ export class PrestigeManager {
           1 + Game.getGame().achievementManager.quantity / 100
         );
       }
-      currentMultiplierNoMulti = Decimal.max(
-        currentMultiplierNoMulti,
-        currentMultiplierNoMulti
-      );
-
+      currentMultiplierNoMulti = Decimal.max(currentMultiplierNoMulti, ONE);
       this.minLevelToIncrease = Math.ceil(
-        Decimal.times(
-          10,
-          Decimal.minus(currentMultiplierNoMulti, 1).pow(1 / 1.2)
-        ).toNumber()
+        currentMultiplierNoMulti
+          .pow(1 / PRESTIGE_MULTI_EXP)
+          .minus(1)
+          .div(PRESTIGE_MULTI_PER_LEVEL)
+          .toNumber()
       );
 
       this.ipotetchicalMultiplier = ONE.plus(
