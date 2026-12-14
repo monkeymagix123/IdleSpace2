@@ -9,6 +9,8 @@ export class StatsManager {
   longestWarp = ZERO;
   totalWarp = ZERO;
   spellsCast = ZERO;
+  totalTimePlayed = 0;
+  currentRunTime = 0;
   shipTypesMap: Map<number, ShipStat> = new Map();
   constructor() {
     SHIP_TYPES.forEach((st) => {
@@ -28,7 +30,7 @@ export class StatsManager {
   }
   //#region Save and load
   getSave(): any {
-    const save: any = {};
+    const save: any = { t: this.totalTimePlayed, r: this.currentRunTime };
     const ships: { i: number; k?: number; b?: number }[] = [];
     this.shipTypesMap.forEach((s, id) => {
       if (s.built > 0 || s.killed > 0) {
@@ -45,6 +47,8 @@ export class StatsManager {
     return save;
   }
   load(data: any) {
+    if (Number.isFinite(data.t) && data.t >= 0) this.totalTimePlayed = data.t;
+    if (Number.isFinite(data.r) && data.r >= 0) this.currentRunTime = data.r;
     if ("l" in data) this.longestWarp = new Decimal(data.l);
     if ("c" in data) this.spellsCast = new Decimal(data.c);
     if ("s" in data) {

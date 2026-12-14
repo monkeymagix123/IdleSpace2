@@ -479,6 +479,7 @@ export class Game {
       newMaxCard
     );
     this.firstRun = false;
+    this.statsManager.currentRunTime = 0;
     this.postUpdate(0);
     MainService.instance.lastUnitId = "m";
     this.lastPrestigeTime = Date.now();

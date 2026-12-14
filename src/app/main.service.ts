@@ -176,8 +176,12 @@ export class MainService {
       this.game.battleSpeed = battleSpeed;
     }
     const speed = this.catchingUpFromSave ? GAME_SPEED : this.gameSpeed;
+    const diff = Math.max(0, now - this.last) * speed / 1000;
+    if (!this.catchingUpFromSave) {
+      this.game.statsManager.totalTimePlayed += diff;
+      this.game.statsManager.currentRunTime += diff;
+    }
     this.catchingUpFromSave = false;
-    const diff = ((now - this.last) * speed) / 1000;
     this.game.update(diff);
     this.last = now;
 

@@ -1,4 +1,15 @@
 <nz-tabset nzTabPosition="top">
+  <nz-tab nzTitle="Playtime">
+    <ng-template nz-tab>
+      <ng-container *ngIf="ms.game as game">
+        <p>Total time played: {{ game.statsManager.totalTimePlayed | time: 1 }}</p>
+        <p *ngIf="!game.firstRun">
+          Time in current run: {{ game.statsManager.currentRunTime | time: 1 }}
+        </p>
+        <p>Counts live play at the current game speed.</p>
+      </ng-container>
+    </ng-template>
+  </nz-tab>
   <nz-tab nzTitle="Ships speed">
     <ng-template nz-tab> <app-speed-stats> </app-speed-stats> </ng-template>
   </nz-tab>
