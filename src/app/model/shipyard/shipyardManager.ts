@@ -50,7 +50,7 @@ export class ShipyardManager extends JobManager {
   unlockedModules = true;
   velocityBonusStack = new BonusStack();
   accelerationStack = new BonusStack();
-  autoReinforce = false;
+  autoReinforce = true;
   shipsProductionBonuses = new Array<Bonus>();
   sort = false;
   additiveFleetCapStack = new BonusStack();
