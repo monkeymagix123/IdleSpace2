@@ -10,6 +10,7 @@ import { BaseComponentComponent } from "../base-component/base-component.compone
 import { MainService } from "../main.service";
 import { ActivatedRoute } from "@angular/router";
 import { BreakpointObserver, BreakpointState } from "@angular/cdk/layout";
+import { environment } from "../../environments/environment";
 
 @Component({
   selector: "app-options",
@@ -21,6 +22,8 @@ export class OptionsComponent
   extends BaseComponentComponent
   implements OnInit, OnDestroy, AfterViewInit {
   tabPosition = "left";
+  readonly showDevPanel = !environment.production;
+  readonly gameSpeeds = [0.25, 0.5, 1, 2, 5, 10, 25, 50, 100];
   constructor(
     ms: MainService,
     cd: ChangeDetectorRef,

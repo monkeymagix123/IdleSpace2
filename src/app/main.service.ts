@@ -40,6 +40,8 @@ export class MainService {
   sideTheme = "dark";
   innerContent = true;
   game: Game;
+  gameSpeed = GAME_SPEED;
+  private catchingUpFromSave = false;
   last: number;
   updateEmitter = new Subject<number>();
   saveEmitter = new Subject<number>();
@@ -160,8 +162,9 @@ export class MainService {
     if (!this.pageOk) return;
 
     const now = Date.now();
-    let diff = now - this.last;
-    diff = (diff * GAME_SPEED) / 1000;
+    const speed = this.catchingUpFromSave ? GAME_SPEED : this.gameSpeed;
+    this.catchingUpFromSave = false;
+    const diff = ((now - this.last) * speed) / 1000;
     this.game.update(diff);
     this.last = now;
 
@@ -222,6 +225,7 @@ export class MainService {
     if (save !== "") {
       const data = JSON.parse(save);
       this.last = data.t;
+      this.catchingUpFromSave = true;
       const now = Date.now();
       if (this.last > now) this.last = now;
       this.game.load(data.g);

@@ -17,4 +17,16 @@
       <app-stats></app-stats>
     </ng-template>
   </nz-tab>
+  <nz-tab *ngIf="showDevPanel" nzTitle="Dev">
+    <ng-template nz-tab>
+      <h3>Developer tools</h3>
+      <label for="dev-game-speed">Game speed</label>
+      <select id="dev-game-speed" [(ngModel)]="ms.gameSpeed">
+        <option *ngFor="let speed of gameSpeeds" [ngValue]="speed">
+          {{ speed }}×
+        </option>
+      </select>
+      <p>Scales live simulation progress. Battle and automation timers use real time.</p>
+    </ng-template>
+  </nz-tab>
 </nz-tabset>
