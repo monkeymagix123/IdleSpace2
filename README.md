@@ -17,6 +17,12 @@ Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app w
 ## Build
 Run `npm run make-themes` for making css assets. Run `npm run build` to build the game.
 
+## Beta release
+
+From the `beta` branch, run `npm run release:beta` to build the current checkout and publish it to `beta/` on `origin/gh-pages`. Configure GitHub Pages to serve the root of `gh-pages`, then append `/beta/` to the site's URL.
+
+The beta release updates only the `beta/` directory. After a regular `npm run release`, run the beta release again because the regular release replaces the contents of `gh-pages`.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
