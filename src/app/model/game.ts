@@ -438,7 +438,7 @@ export class Game {
     } catch (ex) {}
 
     const newMaxCard = Math.floor(
-      (this.enemyManager.maxLevel - 1) / LEVEL_PER_CARD
+      this.enemyManager.maxLevel / LEVEL_PER_CARD
     );
     this.generateGameId();
     this.prestigeManager.loadNextMultiplier();

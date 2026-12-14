@@ -68,7 +68,7 @@ export class PrestigeComponent
   }
   getNextCardSlots(): number {
     const newSlot = Math.floor(
-      (this.ms.game.enemyManager.maxLevel - 1) / LEVEL_PER_CARD
+      this.ms.game.enemyManager.maxLevel / LEVEL_PER_CARD
     );
     return Math.max(newSlot - this.ms.game.prestigeManager.maxCards, 0);
   }
