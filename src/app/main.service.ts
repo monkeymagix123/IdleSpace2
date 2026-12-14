@@ -41,6 +41,15 @@ export class MainService {
   innerContent = true;
   game: Game;
   gameSpeed = GAME_SPEED;
+  customBattleSpeed = 1;
+  matchBattleSpeedToGameSpeed = false;
+
+  get effectiveBattleSpeed(): number {
+    return this.matchBattleSpeedToGameSpeed
+      ? this.gameSpeed
+      : this.customBattleSpeed;
+  }
+
   private catchingUpFromSave = false;
   last: number;
   updateEmitter = new Subject<number>();
@@ -162,6 +171,10 @@ export class MainService {
     if (!this.pageOk) return;
 
     const now = Date.now();
+    const battleSpeed = this.effectiveBattleSpeed;
+    if (this.game.battleSpeed !== battleSpeed) {
+      this.game.battleSpeed = battleSpeed;
+    }
     const speed = this.catchingUpFromSave ? GAME_SPEED : this.gameSpeed;
     this.catchingUpFromSave = false;
     const diff = ((now - this.last) * speed) / 1000;

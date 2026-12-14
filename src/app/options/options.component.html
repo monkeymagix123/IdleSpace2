@@ -31,17 +31,21 @@
           (ngModelChange)="ms.gameSpeed = devMultiplier($event, 0.01, ms.gameSpeed)"
         ></nz-input-number>
       </div>
-      <div class="dev-setting" *ngIf="ms.game as game">
+      <div class="dev-setting">
         <label for="dev-battle-speed">Battle speed (×)</label>
         <nz-input-number
           nzId="dev-battle-speed"
           class="dev-multiplier"
           [nzMin]="0.01"
           [nzMax]="maxDevMultiplier"
-          [ngModel]="game.battleSpeed"
-          (ngModelChange)="game.battleSpeed = devMultiplier($event, 0.01, game.battleSpeed)"
+          [nzDisabled]="ms.matchBattleSpeedToGameSpeed"
+          [ngModel]="ms.effectiveBattleSpeed"
+          (ngModelChange)="ms.customBattleSpeed = devMultiplier($event, 0.01, ms.customBattleSpeed)"
         ></nz-input-number>
       </div>
+      <label nz-checkbox [(ngModel)]="ms.matchBattleSpeedToGameSpeed">
+        Use game speed for battles
+      </label>
       <p>Game speed scales live simulation progress. Battle speed scales battle countdowns.</p>
       <h4>Net production</h4>
       <p>Scales each resource’s net gain or loss per second. Use 0× to stop it.</p>
