@@ -50,7 +50,8 @@ import {
   NAVAL_CAP_CARD_MULTI,
   DRONE_PRESTIGE_QUANTITY,
   PRESTIGE_PRICE_SUPER,
-  FLEET_CAPACITY_PRESTIGE
+  FLEET_CAPACITY_PRESTIGE,
+  PRICE_GROW_RATES
 } from "../CONSTANTS";
 import { Game } from "../game";
 import {
@@ -61,7 +62,7 @@ import { MainService } from "src/app/main.service";
 import { PrestigePoint } from "./prestigePoint";
 import { Bonus } from "../bonus/bonus";
 import { PrestigeCard } from "./prestigeCard";
-import { PRESTIGE_CARDS } from "../data/prestigeCard";
+import { MODULE_PRICE_CARDS, PRESTIGE_CARDS } from "../data/prestigeCard";
 import { BonusStack } from "../bonus/bonusStack";
 import { IBase } from "../iBase";
 import { Technology } from "../researches/technology";
@@ -128,8 +129,7 @@ export class PrestigeManager {
   autoPrestigeCard: PrestigeCard;
   autoWarp: PrestigeCard;
   extremeModsCard: PrestigeCard;
-  lowerModulePrice: PrestigeCard;
-  lowerModulePrice2: PrestigeCard;
+  modulePriceCards: PrestigeCard[];
   killStreakWinCard: PrestigeCard;
   megaAutomationCard: PrestigeCard;
   extendedSearchCard: PrestigeCard;
@@ -151,6 +151,14 @@ export class PrestigeManager {
   constructor() {
     this.generateExperience();
     this.generateCards();
+  }
+  get modulePriceGrowthRate(): number {
+    const firstInactiveTier = this.modulePriceCards.findIndex(
+      (card) => !card.active
+    );
+    const activeTiers =
+      firstInactiveTier < 0 ? this.modulePriceCards.length : firstInactiveTier;
+    return PRICE_GROW_RATES[activeTiers];
   }
   generateExperience() {
     const rm = Game.getGame().resourceManager;
@@ -748,8 +756,9 @@ export class PrestigeManager {
     const killStreakSpeed = this.cards.find((card) => card.id === "w6");
     this.killStreakGain = this.cards.find((card) => card.id === "w7");
     this.fleetCapCard = this.cards.find((card) => card.id === "w8");
-    this.lowerModulePrice = this.cards.find((card) => card.id === "w9");
-    this.lowerModulePrice2 = this.cards.find((card) => card.id === "w9-");
+    this.modulePriceCards = MODULE_PRICE_CARDS.map(({ id }) =>
+      this.cards.find((card) => card.id === id)
+    );
     this.killStreakWinCard = this.cards.find((card) => card.id === "w10");
     this.favouriteModuleCard = this.cards.find((card) => card.id === "w11");
     this.doubleAttackCard = this.cards.find((card) => card.id === "w12");

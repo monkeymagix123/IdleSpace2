@@ -28,10 +28,8 @@ import {
   CHALLENGE_XP_MULTI,
   FLEET_CAPACITY_CARD,
   FLEET_CAPACITY,
-  PRICE_GROW_RATE,
-  PRICE_GROW_RATE_2,
+  PRICE_GROW_RATES,
   MORE_STORAGE_CARD,
-  PRICE_GROW_RATE_3,
   UNIT_PRICE_GROW_RATE,
   STATION_PRICE_GROW_RATE_1,
   STATION_PRICE_GROW_RATE_2
@@ -41,6 +39,18 @@ export interface ICardData extends ISimpleBase {
   cardRequired?: number;
   requirement?: string;
 }
+
+// The existing w9, w9- and w9-- IDs are stored in saves.
+export const MODULE_PRICE_CARDS: readonly ICardData[] = PRICE_GROW_RATES
+  .slice(1)
+  .map((rate, index) => ({
+    id: "w9" + "-".repeat(index),
+    name:
+      index === 0 ? "Better prices scaling" : `Better prices scaling ${index + 1}`,
+    requirement: index === 0 ? undefined : "w9" + "-".repeat(index - 1),
+    description: `Reduces the module price multiplier per level from ×${PRICE_GROW_RATES[index]} to ×${rate}.`,
+    icon: "my:upgrade"
+  }));
 
 export const PRESTIGE_CARDS: ICardData[] = [
   //#region Drones
@@ -204,27 +214,7 @@ export const PRESTIGE_CARDS: ICardData[] = [
       "+" + FLEET_CAPACITY_CARD + " fleet capacity",
     icon: "my:strafe"
   },
-  {
-    id: "w9",
-    name: "Better prices scaling",
-    description:
-      "Lower the exponential multiplier for modules prices from " +
-      PRICE_GROW_RATE +
-      " to " +
-      PRICE_GROW_RATE_2,
-    icon: "my:upgrade"
-  },
-  {
-    id: "w9-",
-    name: "Better prices scaling 2",
-    requirement: "w9",
-    description:
-      "Lower the exponential multiplier for modules prices from " +
-      PRICE_GROW_RATE_2 +
-      " to " +
-      PRICE_GROW_RATE_3,
-    icon: "my:upgrade"
-  },
+  ...MODULE_PRICE_CARDS,
   {
     id: "w10",
     name: "Kill Streak: auto win",

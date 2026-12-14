@@ -1,7 +1,6 @@
 import { AbstractAutobuyer } from "./abstractAutoBuyer";
 import { Game } from "../game";
 import { BuildShipsJob } from "../shipyard/buildShipsJob";
-import { PRICE_GROW_RATE, PRICE_GROW_RATE_2 } from "../CONSTANTS";
 
 export class AutoFleetUpdate extends AbstractAutobuyer {
   id = "fu";
@@ -19,9 +18,7 @@ export class AutoFleetUpdate extends AbstractAutobuyer {
       .times(100 - game.civilianWorkPercent)
       .div(100);
     const typesMax: { typeId: number; max: number }[] = [];
-    const growRate = !Game.getGame().prestigeManager.lowerModulePrice.active
-      ? PRICE_GROW_RATE
-      : PRICE_GROW_RATE_2;
+    const growRate = game.prestigeManager.modulePriceGrowthRate;
 
     for (let i = 0, n = sm.shipDesigns.length; i < n; i++) {
       const design = sm.shipDesigns[i];

@@ -9,10 +9,7 @@ import {
   MIN_THREAT,
   UTILITY_MOD_DECREASE,
   SIZE_MULTI,
-  PRICE_GROW_RATE,
-  ONE,
-  PRICE_GROW_RATE_2,
-  PRICE_GROW_RATE_3
+  PRICE_GROW_RATE
 } from "../CONSTANTS";
 import { Game } from "../game";
 import { ShipType } from "./ShipType";
@@ -139,6 +136,9 @@ export class ShipDesign {
     } else {
       this.reloadAvailability();
     }
+    const priceGrowthRate = enemy
+      ? PRICE_GROW_RATE
+      : Game.getGame().prestigeManager?.modulePriceGrowthRate ?? PRICE_GROW_RATE;
     for (let i = 0, n = this.modules.length; i < n; i++) {
       const m = this.modules[i];
       if (!m.module) {
@@ -149,16 +149,7 @@ export class ShipDesign {
       modSum++;
       this.totalPoints = this.totalPoints + m.size;
       const statsMulti = ShipDesign.getStatsMulti(m);
-      let priceMulti = ONE;
-      const pm = Game.getGame().prestigeManager;
-      priceMulti = Decimal.pow(
-        enemy || !pm.lowerModulePrice.active
-          ? PRICE_GROW_RATE
-          : pm.lowerModulePrice2.active
-          ? PRICE_GROW_RATE_3
-          : PRICE_GROW_RATE_2,
-        m.level
-      ).times(statsMulti);
+      const priceMulti = Decimal.pow(priceGrowthRate, m.level).times(statsMulti);
 
       this.totalArmour += m.module.armour * statsMulti;
       this.totalShield += m.module.shield * statsMulti;
