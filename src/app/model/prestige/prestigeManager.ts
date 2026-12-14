@@ -911,13 +911,13 @@ export class PrestigeManager {
         );
       }
       currentMultiplierNoMulti = Decimal.max(currentMultiplierNoMulti, ONE);
-      this.minLevelToIncrease = Math.ceil(
+      this.minLevelToIncrease = Math.floor(
         currentMultiplierNoMulti
           .pow(1 / PRESTIGE_MULTI_EXP)
           .minus(1)
           .div(PRESTIGE_MULTI_PER_LEVEL)
           .toNumber()
-      );
+      ) + 1;
 
       this.ipotetchicalMultiplier = ONE.plus(
         this.minLevelToIncrease * PRESTIGE_MULTI_PER_LEVEL
