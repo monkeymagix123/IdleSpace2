@@ -4,7 +4,7 @@ import { ONE } from "../CONSTANTS";
 import { Game } from "../game";
 
 export class AutoMod extends AbstractAutobuyer {
-  minCompPercent = 0;
+  minCompPercent = 100;
   constructor(public worker: Worker) {
     super();
     this.id = "/" + worker.id;

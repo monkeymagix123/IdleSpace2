@@ -1,6 +1,6 @@
 export class AutoAttackOption {
   autoAttack = true;
-  minPercent = 0;
+  minPercent = 90;
 
   getSave(): any {
     const ret: any = { a: this.autoAttack, m: this.minPercent };
