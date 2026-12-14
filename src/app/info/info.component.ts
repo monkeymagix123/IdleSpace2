@@ -9,7 +9,8 @@ import {
 import {
   INSPIRATION_PERCENT,
   FLEET_CAPACITY,
-  AUTOMATION_UNLOCKED_LEVEL
+  AUTOMATION_UNLOCKED_LEVEL,
+  LEVEL_PER_CARD
 } from "../model/CONSTANTS";
 import { MainService } from "../main.service";
 import { ActivatedRoute } from "@angular/router";
@@ -29,6 +30,7 @@ export class InfoComponent
   FLEET_CAPACITY = FLEET_CAPACITY;
   tabPosition = "left";
   AUTOMATION_UNLOCKED_LEVEL = AUTOMATION_UNLOCKED_LEVEL;
+  LEVEL_PER_CARD = LEVEL_PER_CARD;
   constructor(
     ms: MainService,
     cd: ChangeDetectorRef,
