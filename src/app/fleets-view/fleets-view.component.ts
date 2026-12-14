@@ -55,9 +55,9 @@ export class FleetsViewComponent
     }
   }
   getEta(fleetNum: number): number {
+    const game = this.ms.game;
     const ret =
-      this.ms.game.enemyManager.fleetsInBattle[fleetNum].eta -
-      performance.now();
-    return ret > 0 ? ret / 1000 : 0;
+      game.enemyManager.fleetsInBattle[fleetNum].eta - game.battleTime;
+    return ret > 0 ? ret / (1000 * game.battleSpeed) : 0;
   }
 }

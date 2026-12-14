@@ -23,8 +23,13 @@ export class OptionsComponent
   implements OnInit, OnDestroy, AfterViewInit {
   tabPosition = "left";
   readonly showDevPanel = !environment.production;
-  readonly gameSpeeds = [0.25, 0.5, 1, 2, 5, 10, 25, 50, 100];
-  readonly productionMultipliers = [0, ...this.gameSpeeds];
+  readonly maxDevMultiplier = 1000;
+
+  devMultiplier(value: number, minimum: number, previous: number): number {
+    return Number.isFinite(value)
+      ? Math.min(this.maxDevMultiplier, Math.max(minimum, value))
+      : previous;
+  }
   constructor(
     ms: MainService,
     cd: ChangeDetectorRef,

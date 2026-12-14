@@ -277,7 +277,7 @@ export class EnemyManager extends JobManager {
           }
         }
       }
-      battleRequest.endTime = performance.now() + maxTime * 1e3;
+      battleRequest.endTime = Game.getGame().battleTime + maxTime * 1e3;
       toAttack.eta = battleRequest.endTime;
       //#endregion
       //#region Enemy Fleet

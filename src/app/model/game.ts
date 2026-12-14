@@ -98,6 +98,25 @@ export class Game {
 
   private _gameId = "";
   private battleResults: { result: BattleResult; fleet: number }[] = [];
+  private battleClockStart = performance.now();
+  private battleClockTime = this.battleClockStart;
+  private _battleSpeed = 1;
+
+  get battleSpeed(): number {
+    return this._battleSpeed;
+  }
+
+  set battleSpeed(speed: number) {
+    const now = performance.now();
+    this.battleClockTime += (now - this.battleClockStart) * this._battleSpeed;
+    this.battleClockStart = now;
+    this._battleSpeed = speed;
+  }
+
+  get battleTime(): number {
+    return this.battleClockTime +
+      (performance.now() - this.battleClockStart) * this._battleSpeed;
+  }
 
   /**
    * Gets game return instance of game
@@ -354,7 +373,7 @@ export class Game {
     }
 
     this.battleResults.push({ result: battleResult, fleet: fleetNum });
-    const now = performance.now();
+    const now = this.battleTime;
     if (
       this.prestigeManager.doubleAttackCard.active &&
       now >= battleResult.endTime &&
@@ -371,7 +390,7 @@ export class Game {
    * @param warpTime
    */
   processBattles(warpTime: number) {
-    const now = performance.now();
+    const now = this.battleTime;
     if (this.prestigeManager.battleWarp.active) {
       warpTime *= 2;
     }

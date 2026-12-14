@@ -21,31 +21,40 @@
     <ng-template nz-tab>
       <h3>Developer tools</h3>
       <div class="dev-setting">
-        <label for="dev-game-speed">Game speed</label>
-        <nz-select nzId="dev-game-speed" class="dev-multiplier" [(ngModel)]="ms.gameSpeed">
-          <nz-option
-            *ngFor="let speed of gameSpeeds"
-            [nzValue]="speed"
-            [nzLabel]="speed + '×'"
-          ></nz-option>
-        </nz-select>
+        <label for="dev-game-speed">Game speed (×)</label>
+        <nz-input-number
+          nzId="dev-game-speed"
+          class="dev-multiplier"
+          [nzMin]="0.01"
+          [nzMax]="maxDevMultiplier"
+          [ngModel]="ms.gameSpeed"
+          (ngModelChange)="ms.gameSpeed = devMultiplier($event, 0.01, ms.gameSpeed)"
+        ></nz-input-number>
       </div>
-      <p>Scales live simulation progress. Battle and automation timers use real time.</p>
+      <div class="dev-setting" *ngIf="ms.game as game">
+        <label for="dev-battle-speed">Battle speed (×)</label>
+        <nz-input-number
+          nzId="dev-battle-speed"
+          class="dev-multiplier"
+          [nzMin]="0.01"
+          [nzMax]="maxDevMultiplier"
+          [ngModel]="game.battleSpeed"
+          (ngModelChange)="game.battleSpeed = devMultiplier($event, 0.01, game.battleSpeed)"
+        ></nz-input-number>
+      </div>
+      <p>Game speed scales live simulation progress. Battle speed scales battle countdowns.</p>
       <h4>Net production</h4>
       <p>Scales each resource’s net gain or loss per second. Use 0× to stop it.</p>
       <div class="dev-setting" *ngFor="let unit of ms.game?.resourceManager.unlockedProductionUnits">
-        <label [attr.for]="'dev-production-' + unit.id">{{ unit.name }}</label>
-        <nz-select
+        <label [attr.for]="'dev-production-' + unit.id">{{ unit.name }} (×)</label>
+        <nz-input-number
           [nzId]="'dev-production-' + unit.id"
           class="dev-multiplier"
-          [(ngModel)]="unit.devProductionMultiplier"
-        >
-          <nz-option
-            *ngFor="let multiplier of productionMultipliers"
-            [nzValue]="multiplier"
-            [nzLabel]="multiplier + '×'"
-          ></nz-option>
-        </nz-select>
+          [nzMin]="0"
+          [nzMax]="maxDevMultiplier"
+          [ngModel]="unit.devProductionMultiplier"
+          (ngModelChange)="unit.devProductionMultiplier = devMultiplier($event, 0, unit.devProductionMultiplier)"
+        ></nz-input-number>
       </div>
     </ng-template>
   </nz-tab>
