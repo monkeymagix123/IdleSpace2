@@ -1,3 +1,14 @@
 nz-tabset {
   min-height: 100%;
 }
+.dev-setting {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.dev-multiplier {
+  flex: 0 0 6rem;
+  width: 6rem;
+}
