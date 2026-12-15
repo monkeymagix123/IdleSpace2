@@ -350,7 +350,7 @@ export const PRESTIGE_CARDS: ICardData[] = [
     id: "m2",
     name: "Bigger Space Stations",
     description:
-      "Increase hab. space from space station by " +
+      "Increase hab. space from space stations by " +
       MORE_HAB_FROM_STATIONS * 100 +
       "%",
     icon: "my:defense-satellite"
