@@ -48,11 +48,21 @@ export class PrestigePoint implements IBase {
     return true;
   }
   get quantity(): Decimal {
-    return !this.multiplied
-      ? this.realQuantity
-      : this.realQuantity.times(
-          Game.getGame().prestigeManager.prestigeMultiplier
-        );
+    if (!this.multiplied) return this.realQuantity;
+
+    const fullValueRanks = 5;
+    let effectiveRanks = this.realQuantity;
+    if (this.max.eq(Decimal.MAX_VALUE) && effectiveRanks.gt(fullValueRanks)) {
+      effectiveRanks = effectiveRanks
+        .minus(fullValueRanks)
+        .div(fullValueRanks)
+        .plus(1)
+        .pow(0.5)
+        .minus(1)
+        .times(2 * fullValueRanks)
+        .plus(fullValueRanks);
+    }
+    return effectiveRanks.times(Game.getGame().prestigeManager.prestigeMultiplier);
   }
   checkLock(): boolean {
     if (!this.requiredPoint) this.unLocked = true;

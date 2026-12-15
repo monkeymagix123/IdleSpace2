@@ -5,7 +5,7 @@ export const GAME_VERSION = 1;
 /**
  * Save format version used for migrations.
  */
-export const PLAYTEST_VERSION = "beta-1";
+export const PLAYTEST_VERSION = "beta-2";
 
 //  Utility
 export const ZERO = new Decimal(0);
