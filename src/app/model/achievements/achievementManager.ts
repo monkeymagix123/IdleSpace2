@@ -79,7 +79,7 @@ export class AchievementManager {
           w.namePlural +
           ". " +
           w.namePlural +
-          " yeild " +
+          " yield " +
           WORKER_BONUS * 100 +
           "% more.",
         icon: w.icon,
