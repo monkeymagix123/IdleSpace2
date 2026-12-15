@@ -10,7 +10,8 @@ import {
   UPDATE_WARP_CARD,
   ONE,
   AUTOMATION_UNLOCKED_LEVEL,
-  GAME_VERSION
+  GAME_VERSION,
+  PLAYTEST_VERSION
 } from "./CONSTANTS";
 import { EnemyManager } from "./enemy/enemyManager";
 import { BattleResult, Stats } from "./battle/battleResult";
@@ -553,6 +554,7 @@ export class Game {
       j: this.challengeManager.getSave(),
       u: this.automationUnlocked,
       v: GAME_VERSION,
+      playtest: { version: PLAYTEST_VERSION },
       P: this.lastPrestigeTime,
       A: this.achievementManager.getSave(),
       S: this.statsManager.getSave()

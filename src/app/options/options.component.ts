@@ -11,6 +11,7 @@ import { MainService } from "../main.service";
 import { ActivatedRoute } from "@angular/router";
 import { BreakpointObserver, BreakpointState } from "@angular/cdk/layout";
 import { environment } from "../../environments/environment";
+import { PLAYTEST_VERSION } from "../model/CONSTANTS";
 
 @Component({
   selector: "app-options",
@@ -23,6 +24,7 @@ export class OptionsComponent
   implements OnInit, OnDestroy, AfterViewInit {
   tabPosition = "left";
   readonly showDevPanel = !environment.production;
+  readonly playtestVersion = PLAYTEST_VERSION;
   readonly maxDevMultiplier = 1000;
 
   devMultiplier(value: number, minimum: number, previous: number): number {
