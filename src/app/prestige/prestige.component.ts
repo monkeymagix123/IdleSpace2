@@ -7,7 +7,6 @@ import {
 } from "@angular/core";
 import { BaseComponentComponent } from "../base-component/base-component.component";
 import {
-  LEVEL_PER_CARD,
   ENEMY_EXP_START_LEVEL,
   PRESTIGE_MULTI_PER_LEVEL,
   PRESTIGE_MULTI_EXP
@@ -67,10 +66,8 @@ export class PrestigeComponent
     return "";
   }
   getNextCardSlots(): number {
-    const newSlot = Math.floor(
-      this.ms.game.enemyManager.maxLevel / LEVEL_PER_CARD
-    );
-    return Math.max(newSlot - this.ms.game.prestigeManager.maxCards, 0);
+    const game = this.ms.game;
+    return game.nextCardSlotTotal - game.prestigeManager.maxCards;
   }
   quitChallenge() {
     this.ms.game.quitChallenge();

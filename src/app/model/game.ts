@@ -451,15 +451,20 @@ export class Game {
       );
     }
   }
+  get nextCardSlotTotal(): number {
+    const highestDefeatedLevel = Math.max(0, this.enemyManager.maxLevel - 1);
+    return Math.max(
+      this.prestigeManager.maxCards,
+      Math.floor(highestDefeatedLevel / LEVEL_PER_CARD)
+    );
+  }
   prestige() {
     //  Try to send stats to kongregate
     try {
       MainService.instance.sendKong();
     } catch (ex) {}
 
-    const newMaxCard = Math.floor(
-      this.enemyManager.maxLevel / LEVEL_PER_CARD
-    );
+    const newMaxCard = this.nextCardSlotTotal;
     this.generateGameId();
     this.prestigeManager.loadNextMultiplier();
     this.resourceManager.prestige();
@@ -475,10 +480,7 @@ export class Game {
     this.darkMatter = this.darkMatter.plus(this.lockedDarkMatter);
     this.lockedDarkMatter = ZERO;
     this.prestigeManager.lockedCars = false;
-    this.prestigeManager.maxCards = Math.max(
-      this.prestigeManager.maxCards,
-      newMaxCard
-    );
+    this.prestigeManager.maxCards = newMaxCard;
     this.firstRun = false;
     this.statsManager.currentRunTime = 0;
     this.postUpdate(0);
