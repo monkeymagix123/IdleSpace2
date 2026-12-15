@@ -58,13 +58,13 @@ export const PRESTIGE_CARDS: ICardData[] = [
     id: "0",
     name: "Production",
     description:
-      "Drones yields and consume " + PRODUCTION_CARD * 100 + "% more",
+      "Drones yield and consume " + PRODUCTION_CARD * 100 + "% more",
     icon: "my:vintage-robot"
   },
   {
     id: "1",
     name: "Efficiency",
-    description: "Drones yields " + EFFICIENCY_CARD * 100 + "% more",
+    description: "Drones yield " + EFFICIENCY_CARD * 100 + "% more",
     icon: "my:vintage-robot"
   },
   {

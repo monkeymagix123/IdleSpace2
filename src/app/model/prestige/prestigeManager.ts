@@ -175,7 +175,7 @@ export class PrestigeManager {
     starterPack.id = "d0";
     starterPack.name = "Starter Pack";
     starterPack.description =
-      "Drones yields and consume " +
+      "Drones yield and consume " +
       DRONE_PRESTIGE_START_OFFER * 100 +
       "% more";
     starterPack.price = new Decimal(PRESTIGE_PRICE / 2);
@@ -183,12 +183,12 @@ export class PrestigeManager {
     this.prestigePoints.push(starterPack);
     dronePrestigeList.push(starterPack);
 
-    //  Drones yields and consume more
+    //  Drones yield and consume more
     const droneMulti = new PrestigePoint();
     droneMulti.id = "d1";
     droneMulti.name = "Drones production prestige";
     droneMulti.description =
-      "Drones yields and consume " + DRONE_PRESTIGE_PRODUCTION * 100 + "% more";
+      "Drones yield and consume " + DRONE_PRESTIGE_PRODUCTION * 100 + "% more";
     droneMulti.price = new Decimal(PRESTIGE_PRICE);
     this.prestigePoints.push(droneMulti);
     dronePrestigeList.push(droneMulti);
@@ -198,7 +198,7 @@ export class PrestigeManager {
     droneEff.id = "d2";
     droneEff.name = "Drones efficiency prestige";
     droneEff.description =
-      "Drones yields " + DRONE_PRESTIGE_EFFICIENCY * 100 + "% more";
+      "Drones yield " + DRONE_PRESTIGE_EFFICIENCY * 100 + "% more";
     droneEff.price = new Decimal(PRESTIGE_PRICE);
     this.prestigePoints.push(droneEff);
     dronePrestigeList.push(droneEff);

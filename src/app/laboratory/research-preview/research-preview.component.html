@@ -71,7 +71,7 @@
   </li>
   <li *ngFor="let prodMulti of research.prodMulti; trackBy: getId">
     {{ prodMulti.unit.name }}
-    <span class="text-secondary"> yields and consume </span>
+    <span class="text-secondary"> yield and consume </span>
     <span class="monospace">{{ prodMulti.multi | percent }}</span>
     <span class="text-secondary"> more </span>
     <span class="text-secondary" *ngIf="prodMulti.secondUnit"> per </span>
