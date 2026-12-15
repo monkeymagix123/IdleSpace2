@@ -10,6 +10,10 @@
     {{ ms.game.prestigeManager.prestigeMultiplier | format }}
   </strong>
 </p>
+<p>
+  Uncapped upgrades that use the prestige multiplier give diminishing returns
+  after the first {{ fullValueRanks }} ranks.
+</p>
 <form nz-form [nzLayout]="'inline'">
   <nz-form-item>
     <nz-form-label nzFor="custom">Custom buy</nz-form-label>

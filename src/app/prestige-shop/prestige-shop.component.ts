@@ -6,7 +6,10 @@ import {
   AfterViewInit
 } from "@angular/core";
 import { BaseComponentComponent } from "../base-component/base-component.component";
-import { PRESTIGE_TECH_UNLOCK } from "../model/CONSTANTS";
+import {
+  PRESTIGE_FULL_VALUE_RANKS,
+  PRESTIGE_TECH_UNLOCK
+} from "../model/CONSTANTS";
 import { PrestigePoint } from "../model/prestige/prestigePoint";
 import { parseDecimal } from "../model/utility/parseDecimal";
 
@@ -20,6 +23,7 @@ export class PrestigeShopComponent
   extends BaseComponentComponent
   implements OnInit, OnDestroy, AfterViewInit {
   techExpanded = true;
+  readonly fullValueRanks = PRESTIGE_FULL_VALUE_RANKS;
   PRESTIGE_TECH_UNLOCK = PRESTIGE_TECH_UNLOCK;
 
   ngOnInit() {

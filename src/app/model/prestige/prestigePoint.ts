@@ -3,6 +3,7 @@ import {
   TEN,
   ZERO,
   ONE,
+  PRESTIGE_FULL_VALUE_RANKS,
   PRESTIGE_POINT_QUANTITY,
   PRESTIGE_POINT_ICON
 } from "../CONSTANTS";
@@ -50,7 +51,7 @@ export class PrestigePoint implements IBase {
   get quantity(): Decimal {
     if (!this.multiplied) return this.realQuantity;
 
-    const fullValueRanks = 5;
+    const fullValueRanks = PRESTIGE_FULL_VALUE_RANKS;
     let effectiveRanks = this.realQuantity;
     if (this.max.eq(Decimal.MAX_VALUE) && effectiveRanks.gt(fullValueRanks)) {
       effectiveRanks = effectiveRanks
