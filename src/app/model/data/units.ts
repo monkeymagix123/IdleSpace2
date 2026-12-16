@@ -427,7 +427,7 @@ export const UNITS: IUnitData[] = [
     name: "Laboratory",
     icon: "fa-s:microscope",
     colorClass: "science-color",
-    description: "laboratories allow you to build more scientists.",
+    description: "Laboratories allow you to build more scientists.",
     prices: [
       ["M", METAL_BUILDING_PRICE * 2],
       ["j", 10]
