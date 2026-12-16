@@ -45,8 +45,10 @@ export class Unit implements IBase, IUnlockable {
 
   private _perSecOld = this.perSec;
 
+  /** Per-unit card and prestige bonuses applied when a cell reward is stored. */
   battleGainMulti: BonusStack;
   workers = new Array<Unit>();
+  /** Fixed share of the base battle reward defined by the unit's data. */
   battleMulti = 1;
   isLimited = false;
   exponentialLimit = false;

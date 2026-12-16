@@ -470,6 +470,8 @@ export class EnemyManager extends JobManager {
 
     for (let i = 0, n = cell.materials.length; i < n; i++) {
       const mat = cell.materials[i];
+      // Stored cell rewards include generation bonuses. Apply the winning
+      // fleet's bonuses here, then apply any kill-streak bonus before payout.
       let toAdd = mat.quantity;
 
       if (mat.material.unitData.unitType === UNIT_TYPES.MATERIAL) {
@@ -480,7 +482,7 @@ export class EnemyManager extends JobManager {
           toAdd = toAdd.times(scienceLab);
         } else toAdd = toAdd.times(cargo);
         if (mat.material.unitData.id === MAT_IDS.Components) {
-          toAdd.times(components);
+          toAdd = toAdd.times(components);
         }
       }
       if (mat.material.unitData.unitType === UNIT_TYPES.DISTRICT) {

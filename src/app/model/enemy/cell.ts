@@ -44,6 +44,8 @@ export class Cell {
       };
       this.materials.push(cellMaterial);
     }
+    // The caller supplies the base amount after the unit's fixed battleMulti.
+    // Apply the unit's battle bonus stack once, before saving the cell amount.
     cellMaterial.quantity = cellMaterial.quantity.plus(
       quantity.times(
         material.battleGainMulti ? material.battleGainMulti.totalBonus : 1

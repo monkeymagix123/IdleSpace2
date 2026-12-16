@@ -395,6 +395,7 @@ export class Enemy {
             ? componentQuantity
             : materialQuantity;
 
+        // District research modifies the primary district reward.
         switch (tile.unit) {
           case rs.miningDistrict:
             num = num.times(em.miningDistMultiplier.totalBonus);
@@ -406,35 +407,25 @@ export class Enemy {
             num = num.times(em.habSpaceMultiplier.totalBonus);
             break;
         }
-        cell.addMaterial(
-          tile.unit,
-          num
-            .times(tile.unit.battleMulti)
-            .times(tile.unit.battleGainMulti.totalBonus)
-        );
+        cell.addMaterial(tile.unit, num.times(tile.unit.battleMulti));
+        // District tiles also grant a resource based on the material reward.
         switch (tile.unit) {
           case rs.miningDistrict:
             cell.addMaterial(
               rs.metal,
-              materialQuantity
-                .times(rs.metal.battleMulti)
-                .times(rs.metal.battleGainMulti.totalBonus)
+              materialQuantity.times(rs.metal.battleMulti)
             );
             break;
           case rs.energyDistrict:
             cell.addMaterial(
               rs.energy,
-              materialQuantity
-                .times(rs.energy.battleMulti)
-                .times(rs.energy.battleGainMulti.totalBonus)
+              materialQuantity.times(rs.energy.battleMulti)
             );
             break;
           case rs.habitableSpace:
             cell.addMaterial(
               rs.science,
-              materialQuantity
-                .times(rs.science.battleMulti)
-                .times(rs.science.battleGainMulti.totalBonus)
+              materialQuantity.times(rs.science.battleMulti)
             );
             break;
         }
