@@ -42,7 +42,7 @@ export class MainService {
   game: Game;
   gameSpeed = GAME_SPEED;
   customBattleSpeed = 1;
-  matchBattleSpeedToGameSpeed = false;
+  matchBattleSpeedToGameSpeed = true;
 
   get effectiveBattleSpeed(): number {
     return this.matchBattleSpeedToGameSpeed
